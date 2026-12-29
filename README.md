@@ -31,7 +31,7 @@ npm run dev        # http://localhost:3000
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript (run a build or the dev server once first) |
 
-Copy `.env.example` to `.env.local` to set the public site address. Set `NEXT_PUBLIC_SITE_URL` before deploying so canonical links, the sitemap and social previews are correct.
+Copy `.env.example` to `.env.local` to set the public site address. On Vercel the live domain is picked up automatically. On any other host, set `NEXT_PUBLIC_SITE_URL` so canonical links, the sitemap and social previews are correct.
 
 ## Structure
 
@@ -87,4 +87,4 @@ The lettering is silver, so the logo is always placed on near-black (`#0f0f11`),
 - [ ] Add real contact details and social links
 - [ ] Replace the draft Privacy Policy and Terms with approved legal text
 - [ ] Use Apple’s and Google’s official “Add to Wallet” buttons once the passes are live (the preview uses plain ones)
-- [ ] Set `NEXT_PUBLIC_SITE_URL`
+- [ ] Set `NEXT_PUBLIC_SITE_URL` if the site isn't hosted on Vercel

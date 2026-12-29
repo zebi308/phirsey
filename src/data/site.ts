@@ -1,3 +1,7 @@
+/** An address set by hand wins. Otherwise Vercel supplies the live domain, including a custom one. */
+const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const publicUrl = process.env.NEXT_PUBLIC_SITE_URL || (vercelDomain ? `https://${vercelDomain}` : "http://localhost:3000");
+
 /**
  * Site-wide facts. Anything that is not confirmed yet is `null`, and the UI
  * shows a clearly marked placeholder instead of an invented detail.
@@ -10,7 +14,7 @@ export const site = {
   subheadline: "Come again. Earn again. Enjoy more.",
   description:
     "PhirSay is a shared digital loyalty platform for Pakistan. Scan a QR code, register once, add your card to Apple Wallet or Google Wallet and start collecting rewards. No app to download.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  url: publicUrl,
   trialDays: 14,
 } as const;
 
