@@ -21,7 +21,7 @@ function Message({ filled }: { filled: number }) {
 }
 
 /**
- * "Phir aana" ("come again") crosses the screen, then its full stop, the leaf
+ * "Phir zaroor aana" ("do come again") crosses the screen, then its full stop, the leaf
  * from the logo, grows until it fills the view.
  */
 export function PhirAana() {
@@ -56,14 +56,14 @@ export function PhirAana() {
 
   return (
     <>
-      <section ref={section} aria-label="Phir aana, come again" className="relative hidden h-[400svh] bg-ink text-white pinned:block">
+      <section ref={section} aria-label="Phir zaroor aana, do come again" className="relative hidden h-[460svh] bg-ink text-white pinned:block">
         <div className="sticky top-0 h-svh overflow-clip">
           <div className="absolute inset-0 flex items-center">
             <motion.p lang="ur-Latn" style={{ x }} className="relative shrink-0 whitespace-nowrap font-display text-[max(30vw,38svh)] font-extrabold leading-none tracking-[-0.05em]">
-              Phir aana<motion.span ref={leaf} aria-hidden style={{ scale, rotate }} className="leaf-dot relative z-10 ml-[0.05em] inline-block size-[0.2em] bg-burgundy" />
+              Phir zaroor aana<motion.span ref={leaf} aria-hidden style={{ scale, rotate }} className="leaf-dot relative z-10 ml-[0.05em] inline-block size-[0.2em] bg-burgundy" />
             </motion.p>
           </div>
-          <motion.p style={{ opacity: caption }} className="shell lead absolute inset-x-0 bottom-[7svh] text-silver"><span className="block max-w-[34ch]">“Phir aana” means “come again”. It’s how a good shopkeeper says goodbye.</span></motion.p>
+          <motion.p style={{ opacity: caption }} className="shell lead absolute inset-x-0 bottom-[7svh] text-silver"><span className="block max-w-[34ch]">“Phir zaroor aana” means “do come again”. It’s how a good shopkeeper says goodbye.</span></motion.p>
           <motion.div style={{ opacity: message, y: rise, visibility }} className="absolute inset-0 z-20 flex items-center pt-[76px]"><Message filled={at} /></motion.div>
         </div>
       </section>
