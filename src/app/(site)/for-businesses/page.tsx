@@ -1,5 +1,6 @@
 import { BarChart3, ClipboardCheck, Gift, SlidersHorizontal, UserCheck, Users } from "lucide-react";
 import { ProgressArt } from "@/components/illustrations/progress-art";
+import { QrStand } from "@/components/illustrations/qr-stand";
 import { MerchantDashboard } from "@/components/product/merchant-dashboard";
 import { ProgrammeBuilder } from "@/components/product/programme-builder";
 import { ButtonLink } from "@/components/ui/button";
@@ -10,16 +11,21 @@ import { pageMetadata } from "@/lib/metadata";
 import { PricingPlans } from "@/sections/shared/pricing";
 import { Verification } from "@/sections/shared/verification";
 
-export const metadata = pageMetadata("For Businesses", "Launch a digital loyalty programme for your café, restaurant, bakery or shop without building an app. Set your own stamps and rewards.", "/for-businesses");
+export const metadata = pageMetadata("For Businesses", "Launch a digital loyalty programme for your café, restaurant, bakery or shop with no app to build or download. Customers scan your QR code and keep your card in Apple Wallet or Google Wallet.", "/for-businesses");
 
 const surface = { burgundy: "bg-burgundy text-white", ink: "bg-ink text-white", silver: "bg-silver text-ink" };
 const tools = [
   { icon: SlidersHorizontal, title: "Programmes your way", text: "Choose the number of stamps and the reward, and manage the programme as you go." },
   { icon: ClipboardCheck, title: "Stamp approval", text: "Your team confirms each eligible purchase before a stamp is added." },
-  { icon: Gift, title: "Reward verification", text: "Match the customer’s code and record the redemption." },
+  { icon: Gift, title: "Reward verification", text: "Match the code on the customer’s wallet card and record the redemption." },
   { icon: Users, title: "Staff accounts", text: "Add team members and decide what each of them can do." },
   { icon: UserCheck, title: "Customer engagement", text: "See who takes part, who returns and who is close to a reward." },
   { icon: BarChart3, title: "Business analytics", text: "Follow visits, stamps and redemptions over time." },
+];
+const scanSteps = [
+  { title: "First visit", text: "They scan and register with their full name, date of birth and phone number." },
+  { title: "In their wallet", text: "Your loyalty card is added to Apple Wallet or Google Wallet." },
+  { title: "Every visit after", text: "They scan the same code, verify their identity and collect a stamp." },
 ];
 const admin = [
   { title: "You register", text: "Tell us about your business, your branches and the programme you have in mind." },
@@ -36,7 +42,7 @@ export default function ForBusinessesPage() {
           <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
             <h1 className="h-page max-w-[13ch]">Give customers a reason to come back</h1>
             <div>
-              <p className="lead text-silver">PhirSay gives local businesses a complete digital loyalty programme, without the cost and effort of building their own app.</p>
+              <p className="lead text-silver">PhirSay gives local businesses a complete digital loyalty programme, with no app for you to build or for customers to download.</p>
               <div className="mt-7 flex flex-wrap gap-3"><ButtonLink href={cta.register.href} size="lg" arrow>{cta.register.label}</ButtonLink><ButtonLink href="#builder" size="lg" variant="outline-dark">Design a card</ButtonLink></div>
             </div>
           </div>
@@ -58,6 +64,21 @@ export default function ForBusinessesPage() {
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="pb-[clamp(4.5rem,9vw,8.5rem)]">
+        <div className="shell">
+          <div className="leaf-xl grid items-center gap-12 overflow-clip bg-ink p-8 text-white sm:p-14 lg:grid-cols-[1fr_auto] lg:gap-20">
+            <div>
+              <h2 className="h-section max-w-[16ch]">A QR code on your counter does the talking</h2>
+              <p className="lead mt-5 max-w-[52ch] text-silver">Your team never has to ask anyone to install an app. A phone camera is all your customers need.</p>
+              <ol className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-3">
+                {scanSteps.map((s) => <li key={s.title} className="border-t-2 border-burgundy pt-4"><h3 className="h-card">{s.title}</h3><p className="mt-1.5 leading-relaxed text-mist">{s.text}</p></li>)}
+              </ol>
+            </div>
+            <QrStand className="mx-auto w-56 lg:mr-6" />
           </div>
         </div>
       </section>

@@ -62,7 +62,7 @@ function Overview() {
 
 const requests = [
   { id: 1, name: "Ayesha K.", text: "Stamp 4 of 5, at the counter now" },
-  { id: 2, name: "Bilal A.", text: "Stamp 1 of 5, first visit" },
+  { id: 2, name: "Bilal A.", text: "Stamp 1 of 5, new card" },
   { id: 3, name: "Hina R.", text: "Stamp 5 of 5, unlocks a free coffee" },
 ];
 
@@ -101,7 +101,7 @@ function Rewards() {
     <div className="grid gap-6 md:grid-cols-2">
       <div>
         <p className="font-display text-lg font-bold">Verify a reward</p>
-        <p className="text-sm text-slate">Match the code on the customer’s phone, then confirm.</p>
+        <p className="text-sm text-slate">Match the code on the customer’s wallet card, then confirm.</p>
         <div className="leaf-md mt-4 bg-burgundy p-5 text-white">
           <p className="font-display text-3xl font-extrabold tracking-[0.08em] tabular-nums">48 21 07</p>
           <p className="mt-2 font-bold">One free coffee</p><p className="text-sm text-white/85">Ayesha K., five eligible visits</p>

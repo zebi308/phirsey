@@ -41,3 +41,14 @@ export function validateEmail(value: string) {
   if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(email)) return "Enter a valid email, for example name@business.com.";
   return undefined;
 }
+
+export function validateBirthDate(day: string, month: string, year: string, today = new Date()) {
+  const parts = [day, month, year].map((p) => p.trim());
+  if (parts.every((p) => !p)) return "Enter your date of birth.";
+  if (parts.some((p) => !/^\d+$/.test(p)) || parts[2]!.length !== 4) return "Enter the day, month and full year, for example 14 03 1998.";
+  const [d, m, y] = parts.map(Number) as [number, number, number];
+  const date = new Date(y, m - 1, d);
+  if (date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d || y < 1900) return "Enter a real date, for example 14 03 1998.";
+  if (date > today) return "Your date of birth can’t be in the future.";
+  return undefined;
+}

@@ -2,6 +2,8 @@
 
 Marketing website and business registration experience for **PhirSay (پھر سے)**, a shared digital loyalty platform launching in Pakistan.
 
+Customers never install an app. They scan a business’s QR code, register once (full name, date of birth, phone number), add their loyalty card to Apple Wallet or Google Wallet, and scan the same code on later visits to collect stamps.
+
 This is phase one: a complete frontend. Product screens are interactive demonstrations with sample data. There is no authentication, database, payment or trial activation, and the forms send nothing.
 
 ## Technology
@@ -37,13 +39,13 @@ Copy `.env.example` to `.env.local` to set the public site address. Set `NEXT_PU
 public/logo/            Official logo: original upload and a vector trace of it
 src/
   app/(site)/           Pages with the main header and footer
-  app/(forms)/          Register, join and login (focused split layout)
+  app/(forms)/          Business registration, customer card preview and business login (focused split layout)
   components/
     brand/              Logo and ribbon
-    forms/              Registration and join forms
-    illustrations/      Cup, pizza, bakery tray, paper cards
+    forms/              Business registration and customer card forms
+    illustrations/      Cup, pizza, bakery tray, paper cards, QR stand
     layout/             Header, footer, back to top
-    product/            Interactive demos: phone, wallet, dashboard, stamp checks, builder
+    product/            Interactive demos: journey screens, phone wallet, dashboard, stamp checks, builder
     ui/                 Buttons, fields, accordion, tabs
   sections/             Page sections, grouped by page, plus shared ones
   data/                 All editable content
@@ -77,10 +79,11 @@ The lettering is silver, so the logo is always placed on near-black (`#0f0f11`),
 - Remove the "Preview form" note in `register-form.tsx` and update the Privacy Policy when you switch it on.
 - Validate everything again on the server, and add rate limiting and spam protection there.
 
-**Still to build in later phases:** customer accounts and OTP, merchant accounts, stamp transactions, network verification, reward redemption, subscriptions and trials, and the admin system. The rule of one stamp per verified account, per business, per calendar day must be enforced on the server.
+**Still to build in later phases:** customer registration and identity verification, Apple Wallet and Google Wallet passes, merchant accounts, stamp transactions, network verification, reward redemption, subscriptions and trials, and the admin system. The rule of one stamp per verified customer, per business, per calendar day must be enforced on the server.
 
 ## Before going live
 
 - [ ] Add real contact details and social links
 - [ ] Replace the draft Privacy Policy and Terms with approved legal text
+- [ ] Use Apple’s and Google’s official “Add to Wallet” buttons once the passes are live (the preview uses plain ones)
 - [ ] Set `NEXT_PUBLIC_SITE_URL`

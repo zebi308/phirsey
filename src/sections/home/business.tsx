@@ -6,7 +6,7 @@ const points = [
   { title: "Encourage repeat visits", text: "Give people a clear reason to choose you again." },
   { title: "Set your own rules", text: "You decide the stamps, the reward and who on your team can approve them." },
   { title: "Understand your regulars", text: "See visits, redemptions and busy days without counting paper cards." },
-  { title: "Skip building an app", text: "Join a shared platform your customers can use at other places too." },
+  { title: "No app to build or push", text: "Customers scan your QR code and keep your card in Apple Wallet or Google Wallet." },
 ];
 
 export function BusinessSection() {

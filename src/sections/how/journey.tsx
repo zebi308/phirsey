@@ -2,14 +2,15 @@
 
 import clsx from "clsx";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { DiscoverScreen, RegisterScreen, RewardScreen, StampScreen } from "@/components/product/app-screens";
+import { AddToWalletScreen, CollectScreen, RegisterScreen, ScanScreen, WalletScreen } from "@/components/product/journey-screens";
 import { PhoneFrame } from "@/components/product/phone-frame";
 
 const steps: { title: string; text: string; points: string[]; screen: ReactNode }[] = [
-  { title: "Register", text: "Create a free account with your name and mobile number. You verify the number once, and that single account works everywhere on PhirSay.", points: ["Name and mobile number", "Verified by a code", "Free for customers"], screen: <RegisterScreen /> },
-  { title: "Discover", text: "Browse participating cafés, restaurants, bakeries and other businesses. Check what each one offers before you go.", points: ["Browse by category", "See stamps needed and rewards", "Join as many programmes as you like"], screen: <DiscoverScreen /> },
-  { title: "Collect stamps", text: "Make an eligible purchase and request your stamp while you’re there. Once the business verifies it, the stamp lands on your card.", points: ["One stamp per business per day", "Confirmed by staff", "Progress updates on your card"], screen: <StampScreen /> },
-  { title: "Redeem rewards", text: "Fill the card and your reward unlocks in your wallet. Show it at the business that issued it, and a staff member verifies it.", points: ["Kept in your rewards wallet", "Verified at the counter", "Saved to your history"], screen: <RewardScreen /> },
+  { title: "Scan the QR code", text: "Find the PhirSay QR code at the café and point your phone camera at it. Tap the link and a web page opens.", points: ["Works with your phone camera", "No app to download"], screen: <ScanScreen /> },
+  { title: "Register on your first visit", text: "The first time you scan, you’ll fill in a short registration page. You only do this once.", points: ["Full name", "Date of birth", "Phone number"], screen: <RegisterScreen /> },
+  { title: "Add your card to your wallet", text: "Your digital loyalty card is ready as soon as you’ve registered. Add it to the wallet that’s already on your phone.", points: ["Apple Wallet on iPhone", "Google Wallet on Android"], screen: <AddToWalletScreen /> },
+  { title: "Collect rewards", text: "On your next visits, scan the same QR code, verify your identity and collect your stamp.", points: ["Same QR code every time", "One stamp per business per day"], screen: <CollectScreen /> },
+  { title: "Track your progress", text: "Open your card in Apple Wallet or Google Wallet whenever you want to see where you stand. When a reward is ready, show the card at the counter.", points: ["Stamps collected", "Rewards available", "Visits left until the next one"], screen: <WalletScreen /> },
 ];
 
 export function Journey() {
@@ -48,7 +49,7 @@ export function Journey() {
         <div className="hidden lg:block">
           <div className="sticky top-[76px] flex h-[calc(100dvh-76px)] items-center justify-center">
             <div aria-hidden className="leaf-xl absolute inset-x-0 inset-y-12 bg-silver-100" />
-            <PhoneFrame label="PhirSay app preview for the current step" className="max-h-[calc(100dvh-110px)]">
+            <PhoneFrame label="Phone preview for the current step" className="max-h-[calc(100dvh-110px)]">
               {steps.map((step, i) => (
                 <div key={step.title} aria-hidden={active !== i} className={clsx("absolute inset-x-0 bottom-0 top-11 flex flex-col bg-white transition-[opacity,transform] duration-500 ease-out-soft", active === i ? "z-10 opacity-100" : i < active ? "-translate-y-6 opacity-0" : "translate-y-6 opacity-0")}>{step.screen}</div>
               ))}

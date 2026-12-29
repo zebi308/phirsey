@@ -25,7 +25,7 @@ export default function AboutPage() {
         <div className="shell">
           <p className="reveal max-w-[28ch] font-display text-[clamp(1.8rem,3.7vw,3.1rem)] font-bold leading-[1.18] tracking-[-0.028em]">We want to make loyalty programmes accessible, convenient and beneficial for everyone.</p>
           <div className="mt-16 grid gap-5 lg:grid-cols-2">
-            <div className="leaf-xl bg-silver-100 p-8 sm:p-12"><h2 className="font-display text-3xl font-extrabold tracking-tight">For customers</h2><p className="lead mt-4 text-slate">All your favourite businesses and rewards in one place. No cards to carry, and no guessing how close you are.</p><ButtonLink href="/for-customers" variant="outline" arrow className="mt-8">For Customers</ButtonLink></div>
+            <div className="leaf-xl bg-silver-100 p-8 sm:p-12"><h2 className="font-display text-3xl font-extrabold tracking-tight">For customers</h2><p className="lead mt-4 text-slate">Scan, register once and keep your loyalty cards in your phone’s wallet. No paper to carry, no app to download and no guessing how close you are.</p><ButtonLink href="/for-customers" variant="outline" arrow className="mt-8">For Customers</ButtonLink></div>
             <div className="leaf-xl bg-ink p-8 text-white sm:p-12"><h2 className="font-display text-3xl font-extrabold tracking-tight">For businesses</h2><p className="lead mt-4 text-silver">A simple digital system to encourage customers to return, recognise their loyalty and build stronger relationships.</p><ButtonLink href="/for-businesses" variant="outline-dark" arrow className="mt-8">For Businesses</ButtonLink></div>
           </div>
         </div>

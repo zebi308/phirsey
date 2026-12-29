@@ -10,7 +10,7 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div>
             <Logo className="h-28" />
-            <p className="mt-6 max-w-sm leading-relaxed text-mist">One account for your favourite local places, and a simpler way for those places to welcome you back.</p>
+            <p className="mt-6 max-w-sm leading-relaxed text-mist">Scan, register once, add your card to your phone’s wallet and start collecting rewards. No app to download.</p>
             <p className="mt-4 font-display text-lg font-bold">{site.tagline}</p>
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">

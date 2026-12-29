@@ -5,6 +5,7 @@ import { Collect } from "@/sections/home/collect";
 import { CustomerBenefits } from "@/sections/home/customer-benefits";
 import { Hero } from "@/sections/home/hero";
 import { PaperProblem } from "@/sections/home/paper-problem";
+import { QuickStart } from "@/sections/home/quick-start";
 import { Discover } from "@/sections/shared/discover";
 import { DualCta } from "@/sections/shared/dual-cta";
 import { FaqSection } from "@/sections/shared/faq";
@@ -17,6 +18,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <QuickStart />
       <PaperProblem />
       <Collect />
       <CustomerBenefits />

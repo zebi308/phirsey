@@ -43,7 +43,7 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-1 min-[360px]:gap-2">
-          <Link href={cta.login.href} className="hidden min-h-11 items-center px-3 text-[0.9375rem] font-medium text-white/75 hover:text-white min-[1240px]:flex">{cta.login.label}</Link>
+          <Link href={cta.login.href} className="hidden min-h-11 items-center px-3 text-[0.9375rem] font-medium text-white/75 hover:text-white min-[1240px]:flex" aria-label={cta.login.label}>Login</Link>
           <ButtonLink href={cta.join.href} size="sm" variant="outline-dark" className="whitespace-nowrap">{cta.join.label}</ButtonLink>
           <span className="hidden md:block"><ButtonLink href={cta.register.href} size="sm" className="whitespace-nowrap">{cta.register.label}</ButtonLink></span>
           <button type="button" aria-label="Open menu" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()} className="-mr-2 grid size-12 place-items-center min-[1240px]:hidden"><Menu aria-hidden className="size-6" /></button>

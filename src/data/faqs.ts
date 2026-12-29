@@ -2,14 +2,29 @@ export type Faq = { question: string; answer: string };
 
 export const faqs: Faq[] = [
   {
+    question: "Do I need to download an app?",
+    answer:
+      "No. You scan the QR code with your phone camera and register on a simple web page. Your loyalty card then goes into Apple Wallet or Google Wallet, depending on your phone.",
+  },
+  {
     question: "Is PhirSay free for customers?",
     answer:
-      "Yes. Customers create one free account with their name and mobile number, then use it at every participating business. Businesses pay for their own loyalty programme.",
+      "Yes. Customers register for free and collect stamps for free. Businesses pay for their own loyalty programme.",
+  },
+  {
+    question: "What do I need to register?",
+    answer:
+      "Your full name, date of birth and phone number. You enter them once, the first time you scan. After that, you scan the same QR code, verify your identity and collect your stamp.",
   },
   {
     question: "Do I need a separate account for every business?",
     answer:
-      "No. You register once. Each business still runs its own programme, with its own stamps and rewards, but you see all of them in one PhirSay account.",
+      "No. You register once. Each business runs its own programme with its own stamps and rewards, so you get a separate loyalty card for each one, and they all sit in your phone’s wallet.",
+  },
+  {
+    question: "How do I check my stamps and rewards?",
+    answer:
+      "Open your card in Apple Wallet or Google Wallet. It shows the stamps you’ve collected, any reward that’s ready and how many visits are left until the next one.",
   },
   {
     question: "Can I collect stamps from different businesses on the same day?",
@@ -19,12 +34,12 @@ export const faqs: Faq[] = [
   {
     question: "Can I collect multiple stamps from the same business on the same day?",
     answer:
-      "No. A verified account can earn a maximum of one eligible stamp per participating business per calendar day. You can earn your next stamp there from the following day.",
+      "No. A verified customer can earn a maximum of one eligible stamp per participating business per calendar day. You can earn your next stamp there from the following day.",
   },
   {
     question: "How do I redeem my reward?",
     answer:
-      "Open the unlocked reward in your rewards wallet and show it at the business that issued it. A staff member verifies it, you enjoy your reward, and it moves to your redemption history.",
+      "When your card is full, open it in Apple Wallet or Google Wallet and show it at the business that issued it. A staff member verifies the reward, and it’s yours to enjoy.",
   },
   {
     question: "Can any business join PhirSay?",
@@ -42,6 +57,9 @@ export const faqs: Faq[] = [
       "No. Stamps and rewards belong to the business where you earned them. They can’t be moved, combined or redeemed anywhere else.",
   },
 ];
+
+/** The questions customers ask about using PhirSay. */
+export const customerFaqs = faqs.slice(0, 8);
 
 export const pricingFaqs: Faq[] = [
   {

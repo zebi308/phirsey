@@ -9,7 +9,7 @@ export const site = {
   headline: "Har visit par kuch khaas.",
   subheadline: "Come again. Earn again. Enjoy more.",
   description:
-    "PhirSay is a shared digital loyalty platform for Pakistan. One account for all your favourite cafés, restaurants, bakeries and local businesses.",
+    "PhirSay is a shared digital loyalty platform for Pakistan. Scan a QR code, register once, add your card to Apple Wallet or Google Wallet and start collecting rewards. No app to download.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   trialDays: 14,
 } as const;

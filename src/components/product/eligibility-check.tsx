@@ -7,7 +7,7 @@ import { useState } from "react";
 import { DemoNote } from "@/components/ui/demo-note";
 
 const checks = [
-  { title: "Verified account", text: "The customer is signed in with a verified mobile number." },
+  { title: "Verified customer", text: "The customer has scanned the QR code and verified their identity." },
   { title: "At the business", text: "The visit is confirmed through the business’s authorised network, not an IP address alone." },
   { title: "First stamp today", text: "No stamp has been earned at this business on this calendar day." },
   { title: "Staff confirmation", text: "An authorised team member approves the eligible purchase." },
@@ -19,7 +19,7 @@ const scenarios: { id: string; label: string; outcome: Outcome[]; result: string
   { id: "genuine", label: "A customer buys a coffee", outcome: ["pass", "pass", "pass", "pass", "pass"], result: "Stamp added", detail: "Every check passed, so the stamp appears on the customer’s card." },
   { id: "second-cafe", label: "Same day, a different café", outcome: ["pass", "pass", "pass", "pass", "pass"], result: "Stamp added", detail: "The daily limit applies to each business separately." },
   { id: "same-day", label: "Second visit, same café, same day", outcome: ["pass", "pass", "fail", "skip", "skip"], result: "No stamp today", detail: "One stamp per business per calendar day. The next one can be earned from tomorrow." },
-  { id: "screenshot", label: "A friend shares a QR screenshot", outcome: ["pass", "fail", "skip", "skip", "skip"], result: "No stamp", detail: "A screenshot opened from home doesn’t prove a visit, so the request stops here." },
+  { id: "screenshot", label: "A friend shares a QR screenshot", outcome: ["pass", "fail", "skip", "skip", "skip"], result: "No stamp", detail: "A QR code opened from home doesn’t prove a visit, so the request stops here." },
   { id: "no-purchase", label: "In the café, but nothing bought", outcome: ["pass", "pass", "pass", "fail", "skip"], result: "Not approved", detail: "Staff only confirm eligible purchases." },
 ];
 

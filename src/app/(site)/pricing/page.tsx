@@ -10,7 +10,7 @@ export default function PricingPage() {
     <>
       <section className="shell pt-14 sm:pt-20">
         <h1 className="h-page max-w-[14ch]">Pick a plan.<br />Bring them back.</h1>
-        <p className="lead mt-6 max-w-[52ch] text-slate">Start with a 14-day free trial. Customers always join for free.</p>
+        <p className="lead mt-6 max-w-[52ch] text-slate">Start with a 14-day free trial. Customers join for free, with no app to download.</p>
         <div className="mt-12"><PricingPlans showComparison /></div>
       </section>
       <FaqSection items={pricingFaqs} title="About billing" />

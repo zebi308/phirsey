@@ -1,13 +1,13 @@
-import { Compass, CreditCard, Gift, TrendingUp } from "lucide-react";
-import { RewardsWallet } from "@/components/product/rewards-wallet";
+import { Gift, QrCode, TrendingUp, WalletCards } from "lucide-react";
+import { WalletDemo } from "@/components/product/wallet-demo";
 import { ButtonLink } from "@/components/ui/button";
 import { IconTile } from "@/components/ui/icon-tile";
 
 const benefits = [
-  { icon: CreditCard, title: "One account, every card", text: "Your coffee stamps and your bakery stamps, side by side." },
-  { icon: TrendingUp, title: "Progress you can see", text: "Know exactly how many visits stand between you and the next treat." },
-  { icon: Gift, title: "Rewards that wait for you", text: "Unlocked rewards sit in your wallet until you redeem them at the counter or they expire." },
-  { icon: Compass, title: "New places nearby", text: "Find participating businesses and start a card on your first visit." },
+  { icon: WalletCards, title: "In Apple or Google Wallet", text: "Your card is added to the wallet that’s already on your phone." },
+  { icon: TrendingUp, title: "Progress you can see", text: "Open your card to see your stamps and how many visits are left." },
+  { icon: Gift, title: "Rewards at the counter", text: "When a reward is ready, it shows on your card. Show it to staff to redeem." },
+  { icon: QrCode, title: "One scan per visit", text: "Scan the same QR code, verify it’s you and collect your stamp." },
 ];
 
 export function CustomerBenefits() {
@@ -16,11 +16,11 @@ export function CustomerBenefits() {
       <div className="shell grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
         <div className="relative order-last flex justify-center lg:order-first">
           <div aria-hidden className="leaf-xl absolute inset-x-0 inset-y-10 bg-burgundy" />
-          <div className="relative"><RewardsWallet /></div>
+          <div className="relative"><WalletDemo /></div>
         </div>
         <div>
-          <h2 className="h-section reveal max-w-[13ch]">Your rewards, all in one wallet</h2>
-          <p className="lead mt-5 max-w-[46ch] text-slate">Open a reward in the preview to see how redeeming works.</p>
+          <h2 className="h-section reveal max-w-[13ch]">Your cards live in your phone’s wallet</h2>
+          <p className="lead mt-5 max-w-[46ch] text-slate">Tap a card in the preview to check its progress. The Coffee House reward is ready to redeem.</p>
           <ul className="mt-10 grid gap-8 sm:grid-cols-2">
             {benefits.map((b) => (
               <li key={b.title}>

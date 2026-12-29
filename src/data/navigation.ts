@@ -8,9 +8,9 @@ export const mainNav = [
 ] as const;
 
 export const cta = {
-  join: { label: "Join PhirSay", href: "/join" },
+  join: { label: "Get Your Card", href: "/join" },
   register: { label: "Register Your Business", href: "/register" },
-  login: { label: "Login", href: "/login" },
+  login: { label: "Business Login", href: "/login" },
 } as const;
 
 export const footerNav = [
@@ -18,9 +18,9 @@ export const footerNav = [
     title: "Customers",
     links: [
       { label: "For Customers", href: "/for-customers" },
-      { label: "Rewards wallet", href: "/for-customers#wallet" },
+      { label: "Your card in your wallet", href: "/for-customers#wallet" },
       { label: "Discover businesses", href: "/for-customers#discover" },
-      { label: "Join PhirSay", href: "/join" },
+      { label: "Get Your Card", href: "/join" },
     ],
   },
   {
