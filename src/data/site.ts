@@ -13,7 +13,7 @@ export const site = {
   headline: "Har visit par kuch khaas.",
   subheadline: "Come again. Earn again. Enjoy more.",
   description:
-    "PhirSay is a shared digital loyalty platform for Pakistan. Scan a QR code, register once, add your card to Apple Wallet or Google Wallet and start collecting rewards. No app to download.",
+    "PhirSay is a shared digital loyalty platform for Islamabad. Scan a QR code, register once, add your card to Apple Wallet or Google Wallet and start collecting rewards. No app to download.",
   url: publicUrl,
   trialDays: 14,
 } as const;

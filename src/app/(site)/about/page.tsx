@@ -37,7 +37,7 @@ export default function AboutPage() {
           <div className="lead grid gap-5 text-slate">
             <p>Our vision is a connected loyalty network where every visit can bring customers closer to something rewarding.</p>
             <p>Every business keeps its own identity, its own programme and its own rewards. What they share is a front door: one place where customers can find them, return to them and be recognised.</p>
-            <p>We’re starting in Pakistan, with the cafés, restaurants, bakeries and shops that already know their regulars by name.</p>
+            <p>We’re starting in Islamabad, with the cafés, restaurants, bakeries and shops that already know their regulars by name.</p>
           </div>
         </div>
       </section>
