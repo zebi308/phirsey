@@ -46,6 +46,7 @@ src/
     illustrations/      Cup, pizza, bakery tray, paper cards, QR stand
     layout/             Header, footer, back to top
     product/            Interactive demos: journey screens, phone wallet, dashboard, stamp checks, builder
+    scroll/             Helpers for the pinned scroll scenes
     ui/                 Buttons, fields, accordion, tabs
   sections/             Page sections, grouped by page, plus shared ones
   data/                 All editable content

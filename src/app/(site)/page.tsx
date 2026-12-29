@@ -5,8 +5,9 @@ import { Collect } from "@/sections/home/collect";
 import { CustomerBenefits } from "@/sections/home/customer-benefits";
 import { Hero } from "@/sections/home/hero";
 import { PaperProblem } from "@/sections/home/paper-problem";
-import { QuickStart } from "@/sections/home/quick-start";
-import { Discover } from "@/sections/shared/discover";
+import { ScrollStory } from "@/sections/home/scroll-story";
+import { CardRail } from "@/sections/home/card-rail";
+import { PhirAana } from "@/sections/home/phir-aana";
 import { DualCta } from "@/sections/shared/dual-cta";
 import { FaqSection } from "@/sections/shared/faq";
 import { PricingPlans } from "@/sections/shared/pricing";
@@ -18,11 +19,12 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <QuickStart />
+      <ScrollStory />
       <PaperProblem />
       <Collect />
       <CustomerBenefits />
-      <Discover />
+      <CardRail />
+      <PhirAana />
       <BusinessSection />
       <Verification />
       <section id="pricing" className="section-y !pb-0">

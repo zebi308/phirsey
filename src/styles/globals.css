@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/*
+ * Pinned scroll scenes run only when there is room and motion is welcome.
+ * Everyone else gets the "unpinned" layout with the same content.
+ */
+@custom-variant pinned { @media (prefers-reduced-motion: no-preference) and (min-height: 600px) { @slot; } }
+@custom-variant unpinned { @media (prefers-reduced-motion: reduce), (max-height: 599.98px) { @slot; } }
+
 @theme {
   /* Sampled directly from the official logo */
   --color-ink: #0f0f11;
@@ -142,6 +149,10 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* The camera line in the scan preview */
+@keyframes scan-line { from { top: 8%; } to { top: 90%; } }
+.scan-line { animation: scan-line 1.5s ease-in-out infinite alternate; }
 
 /* Mobile menu */
 .drawer[open] { animation: drawer-in 0.32s var(--ease-out-soft); }

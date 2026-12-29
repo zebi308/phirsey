@@ -19,10 +19,10 @@ const steps: { title: string; text: string; surface: string; art: ReactNode }[] 
   { title: "Start collecting", text: "Scan the same code each visit and watch your card fill up.", surface: "bg-burgundy text-white", art: <ProgressArt kind="coffee" filled={5} total={5} className="mt-6 w-52" /> },
 ];
 
-/** The core promise, straight after the hero. */
+/** The same story as ScrollStory, for short screens and reduced motion. */
 export function QuickStart() {
   return (
-    <section className="section-y !pb-0">
+    <section className="section-y !pb-0 pinned:hidden">
       <div className="shell">
         <div className="reveal mb-12 flex flex-wrap items-end justify-between gap-6">
           <div>

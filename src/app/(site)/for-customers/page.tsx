@@ -12,6 +12,7 @@ import { bakery, coffeeHouse, pizzaRestaurant } from "@/data/businesses";
 import { cta } from "@/data/navigation";
 import { pageMetadata } from "@/lib/metadata";
 import { Discover } from "@/sections/shared/discover";
+import { CupStory } from "@/sections/customers/cup-story";
 import { DualCta } from "@/sections/shared/dual-cta";
 import { PageHero } from "@/sections/shared/page-hero";
 
@@ -29,21 +30,7 @@ export default function ForCustomersPage() {
           </div>
         } />
 
-      <section className="section-y">
-        <div className="shell">
-          <h2 className="h-section reveal max-w-[17ch]">Five visits to Coffee House. The coffee’s on them.</h2>
-          <p className="lead mt-5 max-w-[56ch] text-slate">A coffee shop offers one free coffee after five eligible visits. Scan the same QR code on each visit and the cup fills a little more.</p>
-          <ol className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {[1, 2, 3, 4, 5].map((n) => (
-              <li key={n} className={n === 5 ? "leaf-lg col-span-2 flex flex-col items-center bg-ink p-5 pb-6 text-white sm:col-span-2 lg:col-span-1" : "leaf-lg flex flex-col items-center bg-burgundy p-5 pb-6 text-white"}>
-                <ProgressArt kind="coffee" filled={n} total={5} className="w-full max-w-36" />
-                <p className="mt-3 font-display text-3xl font-extrabold tabular-nums tracking-tight">{n}/5</p>
-                <p className="mt-1 text-center text-[0.9375rem] font-medium">{n === 5 ? "Free coffee unlocked" : `${5 - n} to go`}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <CupStory />
 
       <section className="section-y bg-silver-50">
         <div className="shell">
