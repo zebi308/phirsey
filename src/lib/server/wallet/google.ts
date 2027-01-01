@@ -2,7 +2,7 @@ import "server-only";
 import { createSign } from "node:crypto";
 import { levelsOf } from "@/lib/cards";
 import { showCode } from "@/lib/format";
-import { logoUrl, readyRewards, type Pass } from "../pass";
+import { logoUrl, placesOf, readyRewards, type Pass } from "../pass";
 
 /*
  * Google Wallet. Needs an issuer account and a service account key.
@@ -25,6 +25,8 @@ function classOf(pass: Pass, site: string) {
   return {
     id: `${issuer}.card-${pass.card.id}`, issuerName: pass.business.name, programName: pass.card.name, reviewStatus: "UNDER_REVIEW",
     hexBackgroundColor: hex[pass.card.tone as keyof typeof hex], programLogo: { sourceUri: { uri: logoUrl(pass.business.logo_path) ?? `${site}/opengraph-image.png` }, contentDescription: text(pass.business.name) },
+    // Google shows a "nearby" notice when someone holding the card comes close to one of these.
+    merchantLocations: placesOf(pass),
   };
 }
 function objectOf(pass: Pass, site: string) {
@@ -61,6 +63,11 @@ async function accessToken() {
 async function call(method: string, path: string, body: object) {
   const response = await fetch(`https://walletobjects.googleapis.com/walletobjects/v1/${path}`, { method, headers: { Authorization: `Bearer ${await accessToken()}`, "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(8000) });
   if (!response.ok && response.status !== 404) throw new Error(`Google Wallet answered ${response.status}`);
+}
+/** Sends a card's new branch locations to everyone who saved it. */
+export async function updateGooglePlaces(pass: Pass, site: string) {
+  const { id, ...rest } = classOf(pass, site);
+  await call("PATCH", `loyaltyClass/${id}`, rest);
 }
 /** Refreshes the saved card. Google decides how the lock-screen notice is worded. */
 export async function updateGoogle(pass: Pass, site: string, message?: string) {

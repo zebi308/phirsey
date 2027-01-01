@@ -10,11 +10,13 @@ Last updated 1 January 2027. All the work is on the branch `build/loyalty-platfo
 - Customer side: join, card, sign in, offers switch, new PIN
 - Admin: approve, confirm a payment, suspend, reopen, extend a trial, reset a PIN
 - Widths of 360, 768 and 1100 pixels on every page
+- Branch map, and branch locations included in both kinds of wallet pass
 - Wallet passes are built and signed, using throwaway certificates
 
 ## Not tested, because it needs something outside the project
 
 - Alerts arriving on a real phone
+- Cards appearing near a shop, and saved cards picking up a moved branch
 - Passes opening in a real Apple or Google Wallet
 - Password reset emails being delivered (the link itself works)
 - The build on Hostinger

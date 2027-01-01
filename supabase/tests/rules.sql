@@ -111,6 +111,10 @@ begin
   set local role anon;
   begin perform 1 from public.businesses; assert false, 'anon can read'; exception when insufficient_privilege then null; end;
   reset role;
+  -- a branch location needs both numbers, in range
+  begin update public.branches set latitude = 33.7 where id = br; assert false, 'half a location'; exception when check_violation then null; end;
+  begin update public.branches set latitude = 133, longitude = 73 where id = br; assert false, 'impossible location'; exception when check_violation then null; end;
+  update public.branches set latitude = 33.72, longitude = 73.05 where id = br;
   -- removing a person
   perform public.remove_member((select id from public.memberships where customer_id = cu2));
   assert not exists (select 1 from public.customers where id = cu2), 'person removed';

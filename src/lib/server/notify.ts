@@ -2,8 +2,8 @@ import "server-only";
 import { sendNotification } from "web-push";
 import { serverDb } from "./db";
 import { getPassById } from "./pass";
-import { pushApple } from "./wallet/apple";
-import { updateGoogle } from "./wallet/google";
+import { appleReady, pushApple } from "./wallet/apple";
+import { googleReady, updateGoogle, updateGooglePlaces } from "./wallet/google";
 
 const publicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
 const privateKey = process.env.VAPID_PRIVATE_KEY;
@@ -13,7 +13,31 @@ export const pushReady = Boolean(publicKey && privateKey);
 export async function passChanged(passId: string, site: string, message?: string) {
   try {
     const pass = await getPassById(passId);
-    if (pass) await Promise.all([pushApple(passId), updateGoogle(pass, site, message)]);
+    if (pass) await Promise.all([pushApple([passId]), updateGoogle(pass, site, message)]);
+  } catch (error) { console.error("[wallet]", error instanceof Error ? error.message : error); }
+}
+
+/** Call when a branch moves, opens or closes, so cards already saved use the new places. Never throws. */
+export async function branchesMoved(businessId: string, site: string) {
+  const db = serverDb();
+  try {
+    if (googleReady) {
+      const { data: cards } = await db.from("cards").select("id").eq("business_id", businessId).neq("status", "draft");
+      for (const card of cards ?? []) {
+        const { data } = await db.from("passes").select("id").eq("card_id", card.id).eq("google_saved", true).limit(1).maybeSingle();
+        const pass = data && (await getPassById(data.id));
+        if (pass) await updateGooglePlaces(pass, site);
+      }
+    }
+  } catch (error) { console.error("[wallet]", error instanceof Error ? error.message : error); }
+  try {
+    for (let from = 0; appleReady; from += 100) {
+      const { data } = await db.from("passes").select("id, apple_registrations!inner(pass_id)").eq("business_id", businessId).order("id").range(from, from + 99);
+      if (!data?.length) break;
+      const ids = data.map((p) => p.id);
+      await db.from("passes").update({ updated_at: new Date().toISOString() }).in("id", ids);
+      await pushApple(ids);
+    }
   } catch (error) { console.error("[wallet]", error instanceof Error ? error.message : error); }
 }
 

@@ -5,9 +5,9 @@ import path from "node:path";
 import { PKPass } from "passkit-generator";
 import sharp from "sharp";
 import { levelsOf } from "@/lib/cards";
-import { firstName, showCode } from "@/lib/format";
+import { firstName, plural, showCode } from "@/lib/format";
 import { serverDb } from "../db";
-import { lastMessages, logoUrl, readyRewards, type Pass } from "../pass";
+import { lastMessages, logoUrl, placesOf, readyRewards, type Pass } from "../pass";
 
 /*
  * Apple Wallet. Needs a Pass Type ID certificate from an Apple Developer account.
@@ -68,14 +68,19 @@ export async function applePass(pass: Pass, site: string) {
   out.backFields.push({ key: "news", label: "Latest message", value: news?.body ?? "No messages yet.", changeMessage: "%@" });
   out.backFields.push({ key: "web", label: "Your card online", value: `${site}/card/${pass.token}` });
   if (card.terms) out.backFields.push({ key: "terms", label: "Terms", value: card.terms });
+  // iPhones show the card on the lock screen near these places, with this line under it.
+  const left = card.type === "stamp" ? `${plural(card.goal! - pass.stamps, "stamp")} to go.` : card.type === "points" ? (level ? `${plural(level.points - pass.points, "point")} to go.` : "Your points are ready to spend.") : pass.uses < card.use_limit! ? "Your offer is ready to use." : "";
+  const near = `You’re near ${business.name}. ${ready.length ? `${ready[0]!.title} is ready for you.` : left}`.trim();
+  const places = placesOf(pass);
+  if (places.length) out.setLocations(...places.map((p) => ({ ...p, relevantText: near })));
   out.setBarcodes({ format: "PKBarcodeFormatQR", message: `phirsay:${pass.scan_token}`, messageEncoding: "iso-8859-1", altText: showCode(pass.code) });
   return out.getAsBuffer();
 }
 
 /** Tells iPhones holding this card to fetch the new version. Apple wants an empty message. */
-export async function pushApple(passId: string) {
+export async function pushApple(passIds: string[]) {
   if (!appleReady) return;
-  const { data } = await serverDb().from("apple_registrations").select("push_token").eq("pass_id", passId);
+  const { data } = await serverDb().from("apple_registrations").select("push_token").in("pass_id", passIds);
   if (!data?.length) return;
   const session = connect("https://api.push.apple.com", { cert: pem(env.APPLE_PASS_CERT), key: pem(env.APPLE_PASS_KEY), passphrase: env.APPLE_PASS_KEY_PASSPHRASE });
   session.on("error", (e) => console.error("[apple push]", e.message));

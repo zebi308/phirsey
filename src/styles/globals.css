@@ -167,6 +167,9 @@
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
+/* Branch map: the pin is the brand leaf, with its point on the spot */
+.map-pin { display: block; width: 34px; height: 34px; background: var(--color-burgundy); border: 3px solid #fff; border-radius: 50% 50% 8% 50%; transform: rotate(45deg); box-shadow: 0 3px 10px rgb(15 15 17 / 0.4); }
+
 /* Print kit: one sheet of A4, nothing else on the page */
 @page { size: A4; margin: 0; }
 @media print {

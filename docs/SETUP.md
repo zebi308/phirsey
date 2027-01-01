@@ -45,6 +45,12 @@ Needs a paid Apple Developer account. Create a Pass Type ID and its certificate,
 
 Needs a Google Wallet issuer account and a service account that is allowed to use it. Fill in the `GOOGLE_WALLET_` settings. The button appears on cards once both are set.
 
+## Showing cards near a shop
+
+Needs step 5 or 6. Each owner marks their branches in **Settings > Branches > Edit**, by tapping the map. Saved cards get the new place the next time they update, and phones then show the card nearby. Apple and Google decide the distance and timing.
+
+The map comes from OpenStreetMap's free public service, which has no guarantee. If many owners use it at once, move to a paid map provider in `src/components/app/place-picker.tsx`.
+
 ## Changing the database
 
 Add a new file in `supabase/migrations`, then run `supabase db push` and `npm run test:db`. Don't edit files that have already been pushed.

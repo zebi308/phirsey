@@ -11,6 +11,7 @@ export default function PrivacyPage() {
       { heading: "Messages and offers", body: "A business can only send you offers if you said yes to them. You can switch offers off on your card at any time. Alerts on your phone are separate, and only work if you turn them on." },
       { heading: "If you register a business", body: "We store the details you give us about yourself and your business, your login, your plan, your invoices and a history of changes to your account." },
       { heading: "Where it’s stored", body: "Information is stored with our hosting provider, Supabase, in the European Union. If you turn on alerts, they are delivered by your browser’s own service, such as Google or Apple. We don’t sell information to anyone." },
+      { heading: "Your location", body: "If you save your card to Apple Wallet or Google Wallet, your phone may show it when you’re near the shop. Your phone works this out itself. PhirSay and the shop never see where you are." },
       { heading: "Cookies", body: "We use cookies only to keep you signed in. There are no advertising or analytics cookies." },
       { heading: "Deleting your information", body: "You can ask a business to remove you. This deletes your card, stamps, rewards and history at that business for good. To delete your whole PhirSay account, contact us." },
       { heading: "Contact", body: "A privacy contact will be published here before launch." },

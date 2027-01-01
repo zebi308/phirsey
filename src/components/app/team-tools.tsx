@@ -4,6 +4,7 @@ import { useState } from "react";
 import { addDevice, renewDevice, saveBranch, saveManager, saveStaff, type DeviceLink } from "@/app/dashboard/actions";
 import { ActionForm, CheckField, CopyButton, Modal, ModalButton, SelectField, TextField, useRun } from "./feedback";
 import { Button } from "@/components/ui/button";
+import { PlacePicker } from "./place-picker";
 
 type Staff = { id: string; name: string; job: string | null; can_stamp: boolean; can_redeem: boolean };
 export function StaffForm({ staff }: { staff?: Staff }) {
@@ -52,6 +53,6 @@ export function NewDeviceLink({ id }: { id: string }) {
   const [pending, run] = useRun();
   return <><Button size="sm" variant="outline" disabled={pending} onClick={() => run(() => renewDevice(id), (d) => d && setLink(d))}>New link</Button><Modal open={Boolean(link)} onClose={() => setLink(null)} title="Connect your device">{link && <Link link={link} />}</Modal></>;
 }
-export function BranchForm({ branch }: { branch?: { id: string; name: string; address: string | null } }) {
-  return <ModalButton size="sm" variant="outline" label={branch ? "Edit" : "Add branch"} title={branch ? "Edit branch" : "Add a branch"}>{(close) => <ActionForm action={saveBranch.bind(null, branch?.id ?? null)} submit="Save" onDone={close}><TextField name="name" label="Branch name" defaultValue={branch?.name} placeholder="F-7 Markaz" maxLength={60} /><TextField name="address" label="Address" optional defaultValue={branch?.address ?? ""} maxLength={160} /></ActionForm>}</ModalButton>;
+export function BranchForm({ branch }: { branch?: { id: string; name: string; address: string | null; latitude: number | null; longitude: number | null } }) {
+  return <ModalButton size="sm" variant="outline" label={branch ? "Edit" : "Add branch"} title={branch ? "Edit branch" : "Add a branch"}>{(close) => <ActionForm action={saveBranch.bind(null, branch?.id ?? null)} submit="Save" onDone={close}><TextField name="name" label="Branch name" defaultValue={branch?.name} placeholder="F-7 Markaz" maxLength={60} /><TextField name="address" label="Address" optional defaultValue={branch?.address ?? ""} maxLength={160} /><PlacePicker start={branch?.latitude != null && branch.longitude != null ? { latitude: branch.latitude, longitude: branch.longitude } : null} /></ActionForm>}</ModalButton>;
 }

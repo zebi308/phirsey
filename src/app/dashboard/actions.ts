@@ -10,8 +10,9 @@ import { categories } from "@/data/businesses";
 import { dbFail, done, fail, fieldErrors, type Result } from "@/lib/result";
 import { getMember, type Member } from "@/lib/server/auth";
 import { serverDb, userDb } from "@/lib/server/db";
-import { passChanged } from "@/lib/server/notify";
+import { branchesMoved, passChanged } from "@/lib/server/notify";
 import { origin, scanOrigin, sha256 } from "@/lib/server/request";
+import { parsePlace } from "@/lib/location";
 import { parsePhone } from "@/lib/validation";
 
 const noAccess = "You don’t have permission to do that. Ask the owner.";
@@ -279,11 +280,18 @@ export async function removeLogo(): Promise<Result> {
 export async function saveBranch(id: string | null, data: FormData): Promise<Result> {
   const m = await allowed("owner");
   if (!m) return fail(noAccess);
-  const input = z.object({ name: z.string().trim().min(2, "Name this branch.").max(60), address: text(160) }).safeParse(Object.fromEntries(data));
+  const input = z.object({ name: z.string().trim().min(2, "Name this branch.").max(60), address: text(160), location: z.string().trim().refine((v) => !v || parsePlace(v), "Tap the map, or paste two numbers like 33.7205, 73.0563.") }).safeParse(Object.fromEntries(data));
   if (!input.success) return fieldErrors(input.error.issues);
   const db = await userDb();
-  const { error } = id ? await db.from("branches").update(input.data).eq("id", id).eq("business_id", m.business.id) : await db.from("branches").insert({ ...input.data, business_id: m.business.id });
+  const { location, ...rest } = input.data;
+  const place = parsePlace(location) ?? { latitude: null, longitude: null };
+  const { data: before } = id ? await db.from("branches").select("latitude, longitude").eq("id", id).eq("business_id", m.business.id).maybeSingle() : { data: null };
+  const { error } = id ? await db.from("branches").update({ ...rest, ...place }).eq("id", id).eq("business_id", m.business.id) : await db.from("branches").insert({ ...rest, ...place, business_id: m.business.id });
   if (error) return dbFail(error);
+  if ((before?.latitude ?? null) !== place.latitude || (before?.longitude ?? null) !== place.longitude) {
+    const site = await origin();
+    after(() => branchesMoved(m.business.id, site));
+  }
   await log(m, id ? "Branch updated" : "Branch added", input.data.name);
   return done("Branch saved.");
 }
@@ -291,7 +299,10 @@ export async function setBranchActive(id: string, active: boolean): Promise<Resu
   const m = await allowed("owner");
   if (!m) return fail(noAccess);
   const { error } = await (await userDb()).from("branches").update({ active }).eq("id", id).eq("business_id", m.business.id);
-  return error ? dbFail(error) : done(active ? "Branch is open." : "Branch is closed.");
+  if (error) return dbFail(error);
+  const site = await origin();
+  after(() => branchesMoved(m.business.id, site));
+  return done(active ? "Branch is open." : "Branch is closed.");
 }
 export async function changePassword(data: FormData): Promise<Result> {
   const m = await allowed("any");

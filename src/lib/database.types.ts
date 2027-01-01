@@ -148,6 +148,8 @@ export type Database = {
           business_id: string
           created_at: string
           id: string
+          latitude: number | null
+          longitude: number | null
           name: string
         }
         ComputedFields: never
@@ -157,6 +159,8 @@ export type Database = {
           business_id: string
           created_at?: string
           id?: string
+          latitude?: number | null
+          longitude?: number | null
           name: string
         }
         Update: {
@@ -165,6 +169,8 @@ export type Database = {
           business_id?: string
           created_at?: string
           id?: string
+          latitude?: number | null
+          longitude?: number | null
           name?: string
         }
         Relationships: [
