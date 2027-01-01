@@ -41,7 +41,7 @@ export function Heatmap({ data }: { data: { dow: number; hour: number; n: number
   const from = Math.min(9, ...used), to = Math.max(21, ...used);
   const hours = Array.from({ length: to - from + 1 }, (_, i) => from + i);
   return (
-    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Busiest times">
+    <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="Busiest times">
       <table className="w-full min-w-[34rem] table-fixed border-separate border-spacing-0.5 text-xs">
         <thead><tr><th className="w-10"><span className="sr-only">Day</span></th>{hours.map((h) => <th key={h} scope="col" className="pb-1 font-medium text-slate">{h % 3 === 0 ? hour(h) : <span className="sr-only">{hour(h)}</span>}</th>)}</tr></thead>
         <tbody>{days.map((day, i) => <tr key={day}><th scope="row" className="text-left font-medium text-slate">{day}</th>{hours.map((h) => { const n = data.find((d) => d.dow === i + 1 && d.hour === h)?.n ?? 0; return <td key={h} title={`${day} ${hour(h)}: ${n}`} className={clsx("h-8 rounded-[3px] text-center tabular-nums", !n && "bg-silver-50", n / max > 0.5 ? "text-white" : "text-ink")} style={n ? { background: `color-mix(in oklab, #9a213d ${Math.round(18 + (n / max) * 82)}%, #f3dfe4)` } : undefined}>{n || ""}</td>; })}</tr>)}</tbody>

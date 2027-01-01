@@ -1,14 +1,18 @@
 import { pageMetadata } from "@/lib/metadata";
 import { LegalPage } from "@/sections/shared/legal-page";
 
-export const metadata = pageMetadata("Privacy Policy", "How the PhirSay preview website handles information.", "/privacy");
+export const metadata = pageMetadata("Privacy Policy", "What PhirSay stores, why, and who can see it.", "/privacy");
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" intro="This describes how the current preview website behaves." sections={[
-      { heading: "Forms on this website", body: "The business registration and customer card forms are demonstrations. What you type stays in your browser tab and is cleared when you leave or refresh the page. It is not sent to PhirSay or stored." },
-      { heading: "Cookies and tracking", body: "This website does not set advertising or analytics cookies." },
-      { heading: "When the platform launches", body: "Customers will be asked for their full name, date of birth and phone number, and their loyalty card can be added to Apple Wallet or Google Wallet. The final policy will explain what customer and business information is collected, why it is needed, how long it is kept, who can access it, and how to request a copy, correction or deletion." },
+    <LegalPage title="Privacy Policy" intro="What we store when you use PhirSay, why we need it and who can see it." sections={[
+      { heading: "If you have a loyalty card", body: "We store your name, mobile number, your birthday if you choose to give it, your PIN in scrambled form, and your visits, stamps, points and rewards." },
+      { heading: "What a business can see", body: "A business you join sees your name, number, birthday, visits and rewards at that business only. It never sees your PIN or which other businesses you’ve joined. It can add a private note or tag about you as a customer." },
+      { heading: "Messages and offers", body: "A business can only send you offers if you said yes to them. You can switch offers off on your card at any time. Alerts on your phone are separate, and only work if you turn them on." },
+      { heading: "If you register a business", body: "We store the details you give us about yourself and your business, your login, your plan, your invoices and a history of changes to your account." },
+      { heading: "Where it’s stored", body: "Information is stored with our hosting provider, Supabase, in the European Union. If you turn on alerts, they are delivered by your browser’s own service, such as Google or Apple. We don’t sell information to anyone." },
+      { heading: "Cookies", body: "We use cookies only to keep you signed in. There are no advertising or analytics cookies." },
+      { heading: "Deleting your information", body: "You can ask a business to remove you. This deletes your card, stamps, rewards and history at that business for good. To delete your whole PhirSay account, contact us." },
       { heading: "Contact", body: "A privacy contact will be published here before launch." },
     ]} />
   );

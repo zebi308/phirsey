@@ -26,7 +26,7 @@ export function MessageComposer({ business, groups, initial, canSchedule }: { bu
   }, [audience, round]);
   const ready = count?.for === audience ? count.n : null;
   return (
-    <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_18rem]">
+    <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(0,1fr)_18rem]">
       <ActionForm key={round} action={sendMessage} submit={when === "later" ? "Schedule message" : ready === null ? "Send message" : `Send to ${plural(ready, "customer")}`} submitting="Sending" onDone={() => { setBody(""); setWhen("now"); setRound(round + 1); }}>
         <SelectField name="audience" label="Who gets it" value={audience} onChange={(e) => setAudience(e.target.value)}>{groups.map((g) => <optgroup key={g.label} label={g.label}>{g.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</optgroup>)}</SelectField>
         <p aria-live="polite" className="-mt-2 text-sm text-slate">{ready === null ? "Counting people." : ready === 0 ? "No one can get this right now. People must say yes to offers, and have had no message in the last 12 hours." : `${plural(ready, "person", "people")} said yes to offers and can get this now.`}</p>

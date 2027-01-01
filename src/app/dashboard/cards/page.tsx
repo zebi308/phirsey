@@ -24,7 +24,7 @@ export default async function Cards() {
     <>
       <PageHead title="Cards" text="Your loyalty programme. Each card has its own rules, look and QR code." action={m.canEdit && <ButtonLink href="/dashboard/cards/new" size="sm">New card</ButtonLink>} />
       {cards.length === 0 && <Empty title="No cards yet" text="Create a card to start rewarding regulars." />}
-      <ul className="grid items-start gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid grid-cols-1 items-start gap-6 md:grid-cols-2 xl:grid-cols-3">
         {cards.map((c) => <li key={c.id} className="group relative"><CardFace business={m.business.name} logo={logoUrl(m.business.logo_path)} card={c} stamps={c.type === "stamp" ? Math.ceil(c.goal! / 2) : 0} className="shadow-card" /><div className="mt-4 flex items-start justify-between gap-3"><div><Link href={`/dashboard/cards/${c.id}`} className="font-display text-lg font-bold after:absolute after:inset-0 group-hover:text-burgundy">{c.name}</Link><p className="text-sm text-slate">{cardPromise(c)}</p><p className="text-sm text-slate">{plural(held[c.id] ?? 0, "customer")}</p></div><Badge tone={statusTone[c.status as keyof typeof statusTone]}>{statusLabel[c.status as keyof typeof statusLabel]}</Badge></div></li>)}
       </ul>
     </>

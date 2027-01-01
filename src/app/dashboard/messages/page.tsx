@@ -38,7 +38,7 @@ export default async function Messages({ searchParams }: { searchParams: Promise
   return (
     <>
       <PageHead title="Messages" text={`${plural(reach ?? 0, "customer has", "customers have")} said yes to offers. Messages show on their card, and on their phone if alerts are on.`} />
-      <div className="grid gap-5">
+      <div className="grid grid-cols-1 gap-5">
         {m.canEdit && <Panel title="Send a message" text="Up to 5 a day, and each person gets at most one every 12 hours.">{isOpen(m.access) ? <MessageComposer business={m.business.name} groups={groups} canSchedule={growth} initial={segments.some((s) => s.id === all.to) ? `segment:${all.to}` : "all"} /> : <p className="text-slate">You can send messages once your business is approved and your plan is active.</p>}</Panel>}
         <Panel title="Automatic messages" text="Written once, sent at the right moment between 9am and 8pm. No one gets more than one a day.">
           {!growth && <div className="mb-4"><Notice action={m.isOwner && <ButtonLink href="/dashboard/billing" size="sm">See Growth</ButtonLink>}>Birthday and win-back messages are part of the Growth plan.</Notice></div>}

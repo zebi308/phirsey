@@ -12,7 +12,7 @@ export function Hero() {
         <div>
           <h1 className="h-hero max-w-[9ch]">{site.headline}</h1>
           <p className="mt-6 font-display text-[clamp(1.3rem,2.3vw,1.75rem)] font-bold tracking-tight">{site.subheadline}</p>
-          <p className="lead mt-4 max-w-[42ch] text-silver">Scan the QR code, register once, add your card to your phone’s wallet and start collecting rewards. No app to download.</p>
+          <p className="lead mt-4 max-w-[42ch] text-silver">Scan the QR code, register once and start collecting rewards. No app to download.</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <ButtonLink href={cta.join.href} size="lg" variant="light" arrow>{cta.join.label}</ButtonLink>
             <ButtonLink href="/for-businesses" size="lg" variant="outline-dark" className="bg-ink/40">For Businesses</ButtonLink>

@@ -10,12 +10,12 @@ import { FaqSection } from "@/sections/shared/faq";
 import { PageHero } from "@/sections/shared/page-hero";
 import { Verification } from "@/sections/shared/verification";
 
-export const metadata = pageMetadata("How It Works", "Scan the café’s QR code, register once, add your loyalty card to Apple Wallet or Google Wallet and collect rewards. No app to download.", "/how-it-works");
+export const metadata = pageMetadata("How It Works", "Scan the café’s QR code, register once, show your card on each visit and collect rewards. No app to download.", "/how-it-works");
 
 export default function HowItWorksPage() {
   return (
     <>
-      <PageHero title="From first visit to free coffee" lead="Scan, register once, add your card to your wallet and start collecting. All you need is your phone camera."
+      <PageHero title="From first visit to free coffee" lead="Scan, register once and start collecting. All you need is your phone camera."
         actions={<><ButtonLink href={cta.join.href} variant="light" size="lg" arrow>{cta.join.label}</ButtonLink><ButtonLink href="#daily-rule" variant="outline-dark" size="lg">Try the daily rule</ButtonLink></>}
         aside={
           <div className="relative -mb-20 flex justify-center lg:-mb-28">

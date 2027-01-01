@@ -17,7 +17,7 @@ export default async function Settings() {
   return (
     <>
       <PageHead title="Settings" />
-      <div className="grid gap-5">
+      <div className="grid grid-cols-1 gap-5">
         {m.isOwner && (
           <>
             <Panel title="Business details" text="Customers see these on your card and your page.">

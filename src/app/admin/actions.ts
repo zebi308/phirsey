@@ -4,6 +4,7 @@ import { z } from "zod";
 import { dbFail, done, fail, fieldErrors, type Result } from "@/lib/result";
 import { getUser, isAdmin } from "@/lib/server/auth";
 import { serverDb } from "@/lib/server/db";
+import { origin } from "@/lib/server/request";
 import { parsePhone } from "@/lib/validation";
 
 const uuid = z.uuid();
@@ -75,4 +76,16 @@ export async function savePlatform(data: FormData): Promise<Result> {
   if (error) return dbFail(error);
   await record(null, who, "Platform settings changed");
   return done("Settings saved.");
+}
+/** Tells the database where this site lives, so its 10-minute job can call it and send waiting alerts to phones. */
+export async function connectJob(): Promise<Result> {
+  const who = await actor();
+  if (!who) return fail(noAccess);
+  const site = await origin();
+  if (!site.startsWith("https://")) return fail("This only works on the live site, because the database can’t reach this computer.");
+  if (!process.env.CRON_SECRET) return fail("Add CRON_SECRET to the site’s settings first.");
+  const { error } = await serverDb().from("platform_settings").update({ cron_url: `${site}/api/cron`, cron_secret: process.env.CRON_SECRET }).eq("id", true);
+  if (error) return dbFail(error);
+  await record(null, who, "Message alerts connected", site);
+  return done("Connected. Automatic messages now reach phones too.");
 }

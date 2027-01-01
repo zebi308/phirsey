@@ -33,7 +33,8 @@ export function CardFace({ business, logo, card, stamps = 0, points = 0, uses = 
       {card.type === "stamp" && (
         <div className="px-5 py-4">
           {kind && <ProgressArt kind={kind} filled={stamps} total={goal} className="mx-auto mb-3 size-32" />}
-          <StampRow total={goal} filled={stamps} tone={tone} category={icon} size={goal > 12 ? "sm" : "md"} className="justify-center" />
+          {/* More than one row: split it evenly, so the reward never sits alone. */}
+          <div className="mx-auto" style={goal > 7 ? { maxWidth: `${Math.ceil(goal / 2) * (goal > 12 ? 1.625 : 2.625)}rem` } : undefined}><StampRow total={goal} filled={stamps} tone={tone} category={icon} size={goal > 12 ? "sm" : "md"} className="justify-center" /></div>
         </div>
       )}
       {card.type === "points" && (

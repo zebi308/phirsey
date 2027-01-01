@@ -11,27 +11,27 @@ import { pageMetadata } from "@/lib/metadata";
 import { PricingPlans } from "@/sections/shared/pricing";
 import { Verification } from "@/sections/shared/verification";
 
-export const metadata = pageMetadata("For Businesses", "Launch a digital loyalty programme for your café, restaurant, bakery or shop with no app to build or download. Customers scan your QR code and keep your card in Apple Wallet or Google Wallet.", "/for-businesses");
+export const metadata = pageMetadata("For Businesses", "Launch a digital loyalty programme for your café, restaurant, bakery or shop with no app to build or download. Customers scan your QR code and keep your card on their phone.", "/for-businesses");
 
 const surface = { burgundy: "bg-burgundy text-white", ink: "bg-ink text-white", silver: "bg-silver text-ink" };
 const tools = [
   { icon: SlidersHorizontal, title: "Programmes your way", text: "Choose the number of stamps and the reward, and manage the programme as you go." },
-  { icon: ClipboardCheck, title: "Stamp approval", text: "Your team confirms each eligible purchase before a stamp is added." },
-  { icon: Gift, title: "Reward verification", text: "Match the code on the customer’s wallet card and record the redemption." },
-  { icon: Users, title: "Staff accounts", text: "Add team members and decide what each of them can do." },
-  { icon: UserCheck, title: "Customer engagement", text: "See who takes part, who returns and who is close to a reward." },
+  { icon: ClipboardCheck, title: "A simple till", text: "Scan a customer’s card on any phone or tablet and add the stamp." },
+  { icon: Gift, title: "Rewards on record", text: "Staff give a reward with one tap, and you can see who gave what." },
+  { icon: Users, title: "Staff accounts", text: "Give each person their own PIN and decide what they can do." },
+  { icon: UserCheck, title: "Messages", text: "Welcome new members, remind them about rewards and win back people who’ve drifted away." },
   { icon: BarChart3, title: "Business analytics", text: "Follow visits, stamps and redemptions over time." },
 ];
 const scanSteps = [
-  { title: "First visit", text: "They scan and register with their full name, date of birth and phone number." },
-  { title: "In their wallet", text: "Your loyalty card is added to Apple Wallet or Google Wallet." },
-  { title: "Every visit after", text: "They scan the same code, verify their identity and collect a stamp." },
+  { title: "First visit", text: "They scan your QR code and sign up with their name and mobile number." },
+  { title: "On their phone", text: "Your loyalty card opens straight away, ready to use." },
+  { title: "Every visit after", text: "They show their card. Your team scans it and adds a stamp." },
 ];
 const admin = [
   { title: "You register", text: "Tell us about your business, your branches and the programme you have in mind." },
   { title: "PhirSay reviews", text: "A central team reviews and approves businesses before they join the platform." },
   { title: "You launch", text: "Set up your programme, add your staff and start welcoming customers back." },
-  { title: "We keep watch", text: "Central administration monitors platform activity, reviews suspicious transactions and can suspend accounts where necessary." },
+  { title: "We keep watch", text: "The PhirSay team looks after every account and can suspend one if something isn’t right." },
 ];
 
 export default function ForBusinessesPage() {

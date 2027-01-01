@@ -4,9 +4,9 @@ import { cta } from "@/data/navigation";
 
 const points = [
   { title: "Encourage repeat visits", text: "Give people a clear reason to choose you again." },
-  { title: "Set your own rules", text: "You decide the stamps, the reward and who on your team can approve them." },
+  { title: "Set your own rules", text: "You decide the stamps, the reward and who on your team can add them." },
   { title: "Understand your regulars", text: "See visits, redemptions and busy days without counting paper cards." },
-  { title: "No app to build or push", text: "Customers scan your QR code and keep your card in Apple Wallet or Google Wallet." },
+  { title: "No app to build or push", text: "Customers scan your QR code and keep your card on their phone." },
 ];
 
 export function BusinessSection() {
@@ -16,7 +16,7 @@ export function BusinessSection() {
         <div className="reveal flex flex-wrap items-end justify-between gap-8">
           <div>
             <h2 className="h-section max-w-[16ch]">Run your whole loyalty programme from one screen</h2>
-            <p className="lead mt-5 max-w-[52ch] text-silver">Approve stamps, verify rewards, manage staff and see who’s coming back.</p>
+            <p className="lead mt-5 max-w-[52ch] text-silver">Add stamps, give rewards, send messages, manage staff and see who’s coming back.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href={cta.register.href} arrow>{cta.register.label}</ButtonLink>

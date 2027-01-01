@@ -21,7 +21,7 @@ export default async function QrCodes() {
     <>
       <PageHead title="QR codes" text="Customers scan one of these once, to join. After that they show their own card." action={m.canEdit && Boolean(cards?.length) && <QrForm cards={cards!} branches={branches ?? []} />} />
       {list.length === 0 && <Empty title="No QR codes yet" text="Publish a card and its QR code appears here, ready to print." action={<ButtonLink href="/dashboard/cards" size="sm">Go to cards</ButtonLink>} />}
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         {list.map((c) => (
           <Panel key={c.id}><div className="flex flex-wrap gap-6">
             <div role="img" aria-label={`QR code: ${c.label}`} className="w-36 shrink-0 self-start [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: c.svg }} />

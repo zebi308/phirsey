@@ -22,7 +22,7 @@ export function CupStory() {
           <div className="shell grid flex-1 content-center items-center gap-4 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <div>
               <h2 className="h-section max-w-[15ch]">Five visits to Coffee House. The coffee’s on them.</h2>
-              <p className="lead mt-5 hidden max-w-[42ch] text-white/90 sm:block">Scan the same QR code on each visit and the cup fills a little more.</p>
+              <p className="lead mt-5 hidden max-w-[42ch] text-white/90 sm:block">Show your card on each visit and the cup fills a little more.</p>
               <p className="mt-4 font-display text-[clamp(4rem,13vw,10rem)] font-extrabold leading-none tracking-[-0.05em] tabular-nums lg:mt-8">{visits}<span className="opacity-60">/5</span></p>
               <StampRow total={5} filled={visits} tone="burgundy" category="coffee" size="lg" className="mt-4 lg:mt-6" />
               <p className="mt-4 text-lg font-bold lg:mt-6 lg:text-xl">{done ? "Free coffee unlocked" : `${5 - visits} to go`}</p>
@@ -34,7 +34,7 @@ export function CupStory() {
       <section className="section-y pinned:hidden">
         <div className="shell">
           <h2 className="h-section reveal max-w-[17ch]">Five visits to Coffee House. The coffee’s on them.</h2>
-          <p className="lead mt-5 max-w-[56ch] text-slate">A coffee shop offers one free coffee after five eligible visits. Scan the same QR code on each visit and the cup fills a little more.</p>
+          <p className="lead mt-5 max-w-[56ch] text-slate">A coffee shop offers one free coffee after five eligible visits. Show your card on each visit and the cup fills a little more.</p>
           <ol className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {[1, 2, 3, 4, 5].map((n) => (
               <li key={n} className={n === 5 ? "leaf-lg col-span-2 flex flex-col items-center bg-ink p-5 pb-6 text-white sm:col-span-2 lg:col-span-1" : "leaf-lg flex flex-col items-center bg-burgundy p-5 pb-6 text-white"}>

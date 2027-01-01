@@ -24,7 +24,7 @@ export default async function Billing() {
   return (
     <>
       <PageHead title="Billing" text="Your plan, payments and invoices." />
-      <div className="grid gap-5">
+      <div className="grid grid-cols-1 gap-5">
         <Stats><Stat label="Status" value={states[m.access]} /><Stat label="Plan" value={getPlan(sub?.plan ?? "")?.name ?? "–"} note={m.access === "paid" ? (sub?.billing === "annual" ? "Billed yearly" : "Billed monthly") : undefined} /><Stat label={m.access === "trial" ? "Trial ends" : "Paid until"} value={formatDate(until ?? null)} /><Stat label="Open branches" value={count ?? 0} /></Stats>
         {open ? (
           <Panel title={`Invoice ${open.number}`} text={open.status === "submitted" ? "We’re checking your payment. Your plan starts as soon as it’s confirmed." : "Pay this, then enter the transaction number below."}>

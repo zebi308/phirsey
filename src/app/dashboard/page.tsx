@@ -33,7 +33,7 @@ export default async function Overview() {
   return (
     <>
       <PageHead title={`Salam, ${firstName(m.name)}`} text="Here’s how your regulars are doing." action={<><ButtonLink href="/dashboard/till" size="sm">Open the till</ButtonLink><ButtonLink href="/dashboard/messages" size="sm" variant="outline">Send a message</ButtonLink></>} />
-      <div className="grid gap-5">
+      <div className="grid grid-cols-1 gap-5">
         {m.isOwner && left > 0 && (
           <Panel title="Get ready for your first regular" text={`${steps.length - left} of ${steps.length} done`}>
             <ul className="grid gap-2 sm:grid-cols-2">{steps.map((s) => <li key={s.label}><Link href={s.href} className="leaf-sm flex min-h-13 items-center gap-3 px-4 ring-1 ring-silver-200 hover:ring-ink"><span aria-hidden className={`leaf-dot grid size-7 shrink-0 place-items-center ${s.done ? "bg-burgundy text-white" : "border-2 border-dashed border-silver"}`}>{s.done && <Check className="size-4" strokeWidth={3} />}</span><span className={s.done ? "text-slate" : "font-bold"}>{s.label}</span><span className="sr-only">{s.done ? "(done)" : "(to do)"}</span></Link></li>)}</ul>
@@ -43,7 +43,7 @@ export default async function Overview() {
           {now && <><Stat label="Visits today" value={now.visits} /><Stat label="New members today" value={now.joined} /></>}
           <Stat label="Members" value={members.count ?? 0} /><Stat label="Rewards waiting" value={owed.count ?? 0} />
         </Stats>
-        <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1.4fr_1fr]">
           {report && <Panel title="Visits, last 14 days" action={<Link href="/dashboard/reports" className="inline-flex min-h-10 items-center font-bold text-burgundy underline underline-offset-4">All reports</Link>}><BarChart unit="visits" data={report.daily.map((d) => dayPoint(d.day, d.visits))} /></Panel>}
           <Panel title="Latest activity">
             {recent?.length ? <ul className="divide-y divide-silver-200">{recent.map((t) => <li key={t.id} className="py-3"><Link href={`/dashboard/customers/${t.membership.membership_id}`} className="font-bold hover:text-burgundy">{t.customer?.name}</Link><p className="text-sm text-slate">{historyText(t)}, {ago(t.created_at)}</p></li>)}</ul> : <Empty title="No visits yet" text="Stamps and rewards show up here as your staff scan cards." />}

@@ -27,13 +27,13 @@ export function CardEditor({ card, business, logo, category, plan }: { card?: Ca
   const face: FaceCard = { type, name: name || "Your card", tone, icon, goal: total, reward: reward || "Your reward", rupees_per_point: null, levels: levels.filter((l) => l.points > 0), use_limit: num(uses, 1) };
   const level = (i: number, change: Partial<Level>) => setLevels(levels.map((l, j) => (j === i ? { ...l, ...change } : l)));
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
       <ActionForm action={saveCard.bind(null, card?.id ?? null)} submit={card ? "Save changes" : "Create card"}>
         <input type="hidden" name="type" value={type} /><input type="hidden" name="tone" value={tone} /><input type="hidden" name="levels" value={JSON.stringify(levels)} />
         {!card && <div><p className="mb-2 font-bold">What kind of card?</p><Segmented label="Card type" value={type} onChange={setType} options={cardTypes.map((t) => ({ value: t.id, label: t.label }))} /><p className="mt-2 text-sm text-slate">{cardTypes.find((t) => t.id === type)?.text}{type === "coupon" && plan === "starter" && " Publishing a coupon needs the Growth plan."}</p></div>}
         <TextField name="name" label="Card name" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} placeholder="Coffee card" />
         {type !== "points" && <TextField name="reward" label={type === "stamp" ? "Reward for a full card" : "The offer"} value={reward} onChange={(e) => setReward(e.target.value)} maxLength={80} placeholder={type === "stamp" ? "One free coffee" : "20% off your bill"} />}
-        {type === "stamp" && <div className="grid gap-5 sm:grid-cols-3"><TextField name="goal" label="Stamps needed" type="number" inputMode="numeric" min={2} max={20} value={goal} onChange={(e) => setGoal(e.target.value)} /><TextField name="start_stamps" label="Starting stamps" type="number" inputMode="numeric" min={0} max={19} value={start} onChange={(e) => setStart(e.target.value)} hint="A gift for joining" /><TextField name="reward_days" label="Reward lasts" optional type="number" inputMode="numeric" min={1} max={365} defaultValue={card?.reward_days ?? ""} hint="Days. Empty means no limit" /></div>}
+        {type === "stamp" && <div className="grid grid-cols-1 gap-5 sm:grid-cols-3"><TextField name="goal" label="Stamps needed" type="number" inputMode="numeric" min={2} max={20} value={goal} onChange={(e) => setGoal(e.target.value)} /><TextField name="start_stamps" label="Starting stamps" type="number" inputMode="numeric" min={0} max={19} value={start} onChange={(e) => setStart(e.target.value)} hint="A gift for joining" /><TextField name="reward_days" label="Reward lasts" optional type="number" inputMode="numeric" min={1} max={365} defaultValue={card?.reward_days ?? ""} hint="Days. Empty means no limit" /></div>}
         {type === "points" && (
           <>
             <TextField name="rupees_per_point" label="Rupees for 1 point" type="number" inputMode="numeric" min={1} defaultValue={card?.rupees_per_point ?? 100} hint="With 100, a Rs 1,550 bill earns 15 points." wrap="max-w-60" />
@@ -43,7 +43,7 @@ export function CardEditor({ card, business, logo, category, plan }: { card?: Ca
             </fieldset>
           </>
         )}
-        {type === "coupon" && <div className="grid gap-5 sm:grid-cols-2"><TextField name="use_limit" label="Times each customer can use it" type="number" inputMode="numeric" min={1} max={50} value={uses} onChange={(e) => setUses(e.target.value)} /><TextField name="valid_until" label="Last day" optional type="date" defaultValue={card?.valid_until ?? ""} /></div>}
+        {type === "coupon" && <div className="grid grid-cols-1 gap-5 sm:grid-cols-2"><TextField name="use_limit" label="Times each customer can use it" type="number" inputMode="numeric" min={1} max={50} value={uses} onChange={(e) => setUses(e.target.value)} /><TextField name="valid_until" label="Last day" optional type="date" defaultValue={card?.valid_until ?? ""} /></div>}
         <div><p className="mb-2 font-bold">Colour</p><Segmented label="Card colour" value={tone} onChange={setTone} options={[{ value: "burgundy", label: "Burgundy" }, { value: "ink", label: "Black" }, { value: "silver", label: "Silver" }]} /></div>
         <SelectField name="icon" label="Picture" value={icon} onChange={(e) => setIcon(e.target.value)}>{categories.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</SelectField>
         <AreaField name="description" label="Line on the sign-up page" optional maxLength={200} rows={2} defaultValue={card?.description ?? ""} />

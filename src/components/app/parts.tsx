@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Search } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ChevronsUpDown, Search } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { controlClass } from "@/components/ui/fields";
@@ -63,10 +63,10 @@ export function Notice({ children, action, tone = "soft" }: { children: ReactNod
   return <div className={clsx("leaf-sm flex flex-wrap items-center justify-between gap-x-6 gap-y-3 p-4 sm:px-5", tone === "soft" ? "bg-burgundy-50 text-ink ring-1 ring-inset ring-burgundy-100" : "bg-ink text-white")}><div className="min-w-0 flex-1 basis-60 leading-relaxed">{children}</div>{action}</div>;
 }
 
-export function Table({ head, children, label }: { head: ReactNode[]; children: ReactNode; label: string }) {
+export function Table({ head, children, label, narrow }: { head: ReactNode[]; children: ReactNode; label: string; narrow?: boolean }) {
   return (
-    <div className="-mx-5 overflow-x-auto px-5 sm:-mx-7 sm:px-7" tabIndex={0} role="region" aria-label={label}>
-      <table className="w-full min-w-[38rem] text-left text-[0.9375rem]">
+    <div className="relative -mx-5 overflow-x-auto px-5 sm:-mx-7 sm:px-7" tabIndex={0} role="region" aria-label={label}>
+      <table className={clsx("w-full text-left text-[0.9375rem]", !narrow && "min-w-[38rem]")}>
         <thead><tr className="border-b border-silver-200 text-sm text-slate">{head.map((h, i) => <th key={i} scope="col" className="py-3 pr-4 font-medium last:pr-0">{h}</th>)}</tr></thead>
         <tbody className="divide-y divide-silver-200 [&_td]:py-3.5 [&_td]:pr-4 [&_td:last-child]:pr-0">{children}</tbody>
       </table>
@@ -84,7 +84,7 @@ export const withQuery = (path: string, query: Query, change: Query) => {
 export function SortLink({ path, query, field, children }: { path: string; query: Query; field: string; children: ReactNode }) {
   const active = query.sort === field;
   const down = active && query.dir !== "asc";
-  return <Link href={withQuery(path, query, { sort: field, dir: down ? "asc" : undefined, page: undefined })} className="inline-flex items-center gap-1 hover:text-ink">{children}{active && (down ? <ArrowDown aria-label="highest first" className="size-3.5" /> : <ArrowUp aria-label="lowest first" className="size-3.5" />)}</Link>;
+  return <Link href={withQuery(path, query, { sort: field, dir: down ? "asc" : undefined, page: undefined })} className="inline-flex items-center gap-1 hover:text-ink">{children}{active && (down ? <ArrowDown aria-label="highest first" className="size-3.5" /> : <ArrowUp aria-label="lowest first" className="size-3.5" />)}{!active && <ChevronsUpDown aria-hidden className="size-3.5 opacity-60" />}</Link>;
 }
 export function Filters({ path, query, search, children }: { path: string; query: Query; search?: string; children?: ReactNode }) {
   return (

@@ -27,7 +27,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Qu
   return (
     <>
       <PageHead title="Businesses" text="Review new registrations and look after every business on PhirSay." />
-      <div className="grid gap-5">
+      <div className="grid grid-cols-1 gap-5">
         <Stats><Stat label="Waiting for review" value={waiting.count ?? 0} /><Stat label="Active businesses" value={active.count ?? 0} /><Stat label="Customers" value={people.count ?? 0} /><Stat label="Payments to check" value={checks.count ?? 0} /></Stats>
         <Panel>
           <Filters path="/admin" query={q} search="Search by business name"><FilterSelect name="status" label="Status" value={q.status} options={[{ value: "", label: "All" }, ...states.map((s) => ({ value: s, label: s[0]!.toUpperCase() + s.slice(1) }))]} /></Filters>

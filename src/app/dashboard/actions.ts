@@ -133,7 +133,7 @@ export async function removeMember(id: string): Promise<Result> {
   const { error } = await serverDb().rpc("remove_member", { p_membership: id });
   if (error) return dbFail(error);
   await log(m, "Customer removed");
-  redirect("/dashboard/customers");
+  redirect("/dashboard/customers?removed=1");
 }
 
 // ---------- team ----------

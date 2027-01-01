@@ -1,6 +1,6 @@
 import { Download } from "lucide-react";
 import Link from "next/link";
-import { Badge, Empty, FilterSelect, Filters, PageHead, Pager, Panel, SortLink, Table, pageOf, withQuery, type Query } from "@/components/app/parts";
+import { Notice, Badge, Empty, FilterSelect, Filters, PageHead, Pager, Panel, SortLink, Table, pageOf, withQuery, type Query } from "@/components/app/parts";
 import { ButtonLink } from "@/components/ui/button";
 import { segmentLabel, segments } from "@/lib/cards";
 import { ago, formatDate, plural, showPhone } from "@/lib/format";
@@ -24,6 +24,7 @@ export default async function Customers({ searchParams }: { searchParams: Promis
   return (
     <>
       <PageHead title="Customers" text="Everyone who holds one of your cards." action={m.isOwner && Boolean(count) && <ButtonLink href={withQuery("/dashboard/customers/export", q, {})} prefetch={false} size="sm" variant="outline"><Download aria-hidden className="size-4" />Download CSV</ButtonLink>} />
+      {all.removed && <div className="mb-5" role="status"><Notice>Customer removed. Their details at your business are deleted.</Notice></div>}
       <Panel>
         <Filters path={path} query={q} search="Search by name or number">
           <FilterSelect name="segment" label="Group" value={q.segment} options={[{ value: "", label: "Everyone" }, ...segments.map((s) => ({ value: s.id, label: s.label }))]} />

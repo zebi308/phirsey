@@ -17,7 +17,7 @@ export function PassHeader({ programme, filled }: { programme: Programme; filled
   );
 }
 
-/** A loyalty card as it could look inside Apple Wallet or Google Wallet. */
+/** A loyalty card in the website’s phone previews. */
 export function WalletPass({ programme, filled, name = "Ayesha Khan", code, className }: { programme: Programme; filled: number; name?: string; code?: string; className?: string }) {
   const left = programme.stamps - filled;
   return (

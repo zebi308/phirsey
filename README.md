@@ -1,58 +1,69 @@
-# PhirSay website
+# PhirSay
 
-Marketing website and business registration experience for **PhirSay (پھر سے)**, a shared digital loyalty platform launching in Pakistan.
+The website and loyalty platform for **PhirSay (پھر سے)**.
 
-Customers never install an app. They scan a business’s QR code, register once (full name, date of birth, phone number), add their loyalty card to Apple Wallet or Google Wallet, and scan the same code on later visits to collect stamps.
+Customers scan a shop's QR code once to join, then show their card on each visit. Staff scan the card to add a stamp or points. There is no app to install.
 
-This is phase one: a complete frontend. Product screens are interactive demonstrations with sample data. There is no authentication, database, payment or trial activation, and the forms send nothing.
+Setting up a live copy is covered in [docs/SETUP.md](docs/SETUP.md). What has been tested and what is left is in [docs/STATUS.md](docs/STATUS.md).
+
+## The parts
+
+| Address | Who uses it |
+| --- | --- |
+| `/` and the other public pages | Visitors |
+| `/register`, `/login` | Business owners and managers |
+| `/dashboard` | Owners and managers: customers, cards, QR codes, rewards, messages, reports, team, billing |
+| `/till` | Staff at the counter, on a connected phone or tablet, signed in with a PIN |
+| `/c/<code>`, `/card/<token>`, `/join` | Customers: join, show a card, see all cards |
+| `/b/<name>` | A business's public page |
+| `/admin` | PhirSay: approve businesses, confirm payments, reset customer PINs |
 
 ## Technology
 
-- [Next.js 16](https://nextjs.org) (App Router, every page prerendered) and React 19
-- TypeScript in strict mode
-- Tailwind CSS 4, with design tokens in `src/styles/globals.css`
-- [Motion](https://motion.dev) (formerly Framer Motion) for interface transitions, CSS for scroll reveals
-- Lucide icons
+Next.js 16 and React 19 with TypeScript, Tailwind CSS 4, and Supabase for the database, logins and logo storage.
 
 ## Run it
 
-Requires Node.js 20.9 or newer.
+Requires Node.js 20.19 or newer. Copy `.env.example` to `.env.local` and fill it in first.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev
 ```
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Development server |
-| `npm run build` | Production build (fetches Google Fonts, so it needs internet access) |
-| `npm run start` | Serve the production build |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | TypeScript (run a build or the dev server once first) |
+| `npm run build`, `npm run start` | Build and serve the live version |
+| `npm run typecheck`, `npm run lint` | Code checks |
+| `npm run admin:create` | Create a PhirSay admin login |
+| `npm run test:seed` | Add two test businesses with customers and visits. Logins go to `.env.test.local` |
+| `npm run test:smoke` | Open every page as each kind of user and check who sees what (needs the seed and a running site) |
+| `npm run test:db` | Check the database rules. It always ends in an error on purpose, which undoes its changes. `ALL_PASSED` means success |
+| `npm run test:clean` | Remove the test data |
 
-Copy `.env.example` to `.env.local` to set the public site address. On Vercel the live domain is picked up automatically. On any other host, set `NEXT_PUBLIC_SITE_URL` so canonical links, the sitemap and social previews are correct.
+Test commands use the database in `.env.local`. They only touch `@phirsay.test` logins, the businesses those logins own, and customers numbered `+92 300 999…`.
 
 ## Structure
 
 ```
-public/logo/            Official logo: original upload and a vector trace of it
 src/
-  app/(site)/           Pages with the main header and footer
-  app/(forms)/          Business registration, customer card preview and business login (focused split layout)
-  components/
-    brand/              Logo and ribbon
-    forms/              Business registration and customer card forms
-    illustrations/      Cup, pizza, bakery tray, paper cards, QR stand
-    layout/             Header, footer, back to top
-    product/            Interactive demos: journey screens, phone wallet, dashboard, stamp checks, builder
-    scroll/             Helpers for the pinned scroll scenes
-    ui/                 Buttons, fields, accordion, tabs
-  sections/             Page sections, grouped by page, plus shared ones
-  data/                 All editable content
-  lib/                  Validation, registration gateway, metadata
-  styles/               Design tokens and base styles
+  app/(site)/       Public pages
+  app/(forms)/      Register, log in, customer sign-in
+  app/dashboard/    Business dashboard
+  app/till/         Counter screen
+  app/card/, c/, b/ Customer pages
+  app/admin/        PhirSay admin
+  app/api/          Scheduled job and wallet passes
+  components/app/   Dashboard building blocks
+  components/, sections/, data/   Public website
+  lib/server/       Code that only runs on the server
+supabase/
+  migrations/       Tables, rules and database functions
+  tests/rules.sql   Database rule checks
+scripts/            Test data, admin login, smoke test
 ```
+
+Stamps, points, rewards and undo are database functions, so two tills can never add the same stamp twice. Every table has row-level security, and a business can only read its own rows.
 
 ## Common changes
 
@@ -70,21 +81,3 @@ The trial length is `trialDays` in `src/data/site.ts`. It also appears in writte
 ### Using the logo
 
 The lettering is silver, so the logo is always placed on near-black (`#0f0f11`), the background it was supplied on. A version for white backgrounds would need to come from the brand designer.
-
-## Connecting a backend
-
-**Business registration.** All submissions go through `submitRegistration()` in `src/lib/registration.ts`.
-
-- By default it returns `{ status: "demo" }` and sends nothing.
-- Set `NEXT_PUBLIC_REGISTRATION_API_URL` and it will POST the validated `RegistrationPayload` as JSON. Any 2xx response shows a confirmation. Anything else shows an error and keeps the person's details.
-- Remove the "Preview form" note in `register-form.tsx` and update the Privacy Policy when you switch it on.
-- Validate everything again on the server, and add rate limiting and spam protection there.
-
-**Still to build in later phases:** customer registration and identity verification, Apple Wallet and Google Wallet passes, merchant accounts, stamp transactions, network verification, reward redemption, subscriptions and trials, and the admin system. The rule of one stamp per verified customer, per business, per calendar day must be enforced on the server.
-
-## Before going live
-
-- [ ] Add real contact details and social links
-- [ ] Replace the draft Privacy Policy and Terms with approved legal text
-- [ ] Use Apple’s and Google’s official “Add to Wallet” buttons once the passes are live (the preview uses plain ones)
-- [ ] Set `NEXT_PUBLIC_SITE_URL` if the site isn't hosted on Vercel

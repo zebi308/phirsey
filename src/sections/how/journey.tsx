@@ -2,15 +2,15 @@
 
 import clsx from "clsx";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AddToWalletScreen, CollectScreen, RegisterScreen, ScanScreen, WalletScreen } from "@/components/product/journey-screens";
+import { CardReadyScreen, CollectScreen, RegisterScreen, ScanScreen, CardsScreen } from "@/components/product/journey-screens";
 import { PhoneFrame } from "@/components/product/phone-frame";
 
 const steps: { title: string; text: string; points: string[]; screen: ReactNode }[] = [
   { title: "Scan the QR code", text: "Find the PhirSay QR code at the café and point your phone camera at it. Tap the link and a web page opens.", points: ["Works with your phone camera", "No app to download"], screen: <ScanScreen /> },
-  { title: "Register on your first visit", text: "The first time you scan, you’ll fill in a short registration page. You only do this once.", points: ["Full name", "Date of birth", "Phone number"], screen: <RegisterScreen /> },
-  { title: "Add your card to your wallet", text: "Your digital loyalty card is ready as soon as you’ve registered. Add it to the wallet that’s already on your phone.", points: ["Apple Wallet on iPhone", "Google Wallet on Android"], screen: <AddToWalletScreen /> },
-  { title: "Collect rewards", text: "On your next visits, scan the same QR code, verify your identity and collect your stamp.", points: ["Same QR code every time", "One stamp per business per day"], screen: <CollectScreen /> },
-  { title: "Track your progress", text: "Open your card in Apple Wallet or Google Wallet whenever you want to see where you stand. When a reward is ready, show the card at the counter.", points: ["Stamps collected", "Rewards available", "Visits left until the next one"], screen: <WalletScreen /> },
+  { title: "Register on your first visit", text: "The first time you scan, you’ll fill in a short registration page. You only do this once.", points: ["Full name", "Mobile number", "A 4-digit PIN"], screen: <RegisterScreen /> },
+  { title: "Keep your card on your phone", text: "Your digital loyalty card is ready as soon as you’ve registered. Add it to your home screen so it’s always one tap away.", points: ["Works on iPhone and Android", "Turn on alerts if you’d like them"], screen: <CardReadyScreen /> },
+  { title: "Collect rewards", text: "On your next visits, open your card and show it at the counter. Staff scan it and your stamp is added.", points: ["Just show your card", "One stamp per business per day"], screen: <CollectScreen /> },
+  { title: "Track your progress", text: "Open your card whenever you want to see where you stand. When a reward is ready, show the card at the counter.", points: ["Stamps collected", "Rewards available", "Visits left until the next one"], screen: <CardsScreen /> },
 ];
 
 export function Journey() {

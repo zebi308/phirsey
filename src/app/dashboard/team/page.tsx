@@ -22,7 +22,7 @@ export default async function Team() {
   return (
     <>
       <PageHead title="Team" text="Staff sign in at the till with a PIN. Managers log in here with an email." />
-      <div className="grid gap-5">
+      <div className="grid grid-cols-1 gap-5">
         <Panel title="Staff" action={<StaffForm />}>
           {staff?.length ? <ul className="divide-y divide-silver-200 border-y border-silver-200">{staff.map((s) => <li key={s.id} className={row}><div className="min-w-0 flex-1 basis-48"><p className="font-bold">{s.name} {!s.active && <Badge>Switched off</Badge>}</p><p className="text-sm text-slate">{[s.job, s.can_stamp && "adds stamps", s.can_redeem && "gives rewards"].filter(Boolean).join(", ") || "No permissions"}</p></div><div className="flex flex-wrap gap-2"><StaffForm staff={s} /><RunButton action={setStaffActive.bind(null, s.id, !s.active)}>{s.active ? "Switch off" : "Switch on"}</RunButton><ConfirmButton label="Delete" title={`Delete ${s.name}?`} text="They can’t sign in any more. Their past actions stay in your history without a name. To keep the name, switch them off instead." confirm="Delete for good" action={deleteStaff.bind(null, s.id)} /></div></li>)}</ul> : <Empty title="No staff yet" text="Add the people who work at your counter. Each gets their own PIN, so you always know who added a stamp." />}
         </Panel>

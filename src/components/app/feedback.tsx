@@ -79,7 +79,7 @@ export function ActionForm<T>({ action, onDone, children, submit, submitting = "
   const toast = useToast();
   const router = useRouter();
   return (
-    <form ref={form} noValidate className={clsx("grid gap-5", className)} {...props} onSubmit={(event) => {
+    <form ref={form} noValidate className={clsx("grid grid-cols-1 gap-5", className)} {...props} onSubmit={(event) => {
       event.preventDefault();
       if (pending) return;
       const data = new FormData(event.currentTarget);
