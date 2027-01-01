@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Pin the root so lockfiles in parent folders are never picked up by mistake.
   turbopack: { root: path.resolve(__dirname) },
+  // Development only: lets a phone on the same Wi-Fi open the site at this computer's address.
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
   async headers() {
     return [{ source: "/:path*", headers: [
       { key: "X-Frame-Options", value: "SAMEORIGIN" },

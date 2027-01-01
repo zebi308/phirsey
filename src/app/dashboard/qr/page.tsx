@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { ago, plural } from "@/lib/format";
 import { requireMember } from "@/lib/server/auth";
 import { userDb } from "@/lib/server/db";
-import { origin } from "@/lib/server/request";
+import { scanOrigin } from "@/lib/server/request";
 
 export const metadata = { title: "QR codes" };
 export default async function QrCodes() {
@@ -14,7 +14,7 @@ export default async function QrCodes() {
   const db = await userDb();
   const b = m.business.id;
   const [{ data: codes }, { data: cards }, { data: branches }, site] = await Promise.all([
-    db.from("qr_codes").select("*, card:cards!inner(name, status), branch:branches(name)").eq("business_id", b).order("created_at"), db.from("cards").select("id, name").eq("business_id", b).neq("status", "archived").order("created_at"), db.from("branches").select("id, name").eq("business_id", b).order("created_at"), origin(),
+    db.from("qr_codes").select("*, card:cards!inner(name, status), branch:branches(name)").eq("business_id", b).order("created_at"), db.from("cards").select("id, name").eq("business_id", b).neq("status", "archived").order("created_at"), db.from("branches").select("id, name").eq("business_id", b).order("created_at"), scanOrigin(),
   ]);
   const list = await Promise.all((codes ?? []).map(async (c) => ({ ...c, url: `${site}/c/${c.code}`, svg: await QRCode.toString(`${site}/c/${c.code}`, { type: "svg", margin: 1, errorCorrectionLevel: "Q", color: { dark: "#0f0f11" } }) })));
   return (

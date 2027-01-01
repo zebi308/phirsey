@@ -1,5 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
+import { networkInterfaces } from "node:os";
 import { headers } from "next/headers";
 import { serverDb } from "./db";
 
@@ -21,4 +22,14 @@ export async function origin() {
   const h = await headers();
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
   return `${h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https")}://${host}`;
+}
+
+/** For QR codes. A phone can't open "localhost", so while developing they use this computer's address on the Wi-Fi. */
+export async function scanOrigin() {
+  const site = new URL(await origin());
+  if (process.env.NODE_ENV === "development" && site.hostname === "localhost") {
+    const wifi = Object.values(networkInterfaces()).flat().find((n) => n?.family === "IPv4" && !n.internal && /^(192\.168|10|172\.(1[6-9]|2\d|3[01]))\./.test(n.address));
+    if (wifi) site.hostname = wifi.address;
+  }
+  return site.origin;
 }

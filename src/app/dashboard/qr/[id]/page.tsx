@@ -8,7 +8,7 @@ import { cardPromise } from "@/lib/cards";
 import { requireMember } from "@/lib/server/auth";
 import { userDb } from "@/lib/server/db";
 import { logoUrl } from "@/lib/server/pass";
-import { origin } from "@/lib/server/request";
+import { scanOrigin } from "@/lib/server/request";
 
 export const metadata = { title: "Print kit" };
 const kinds = [{ id: "poster", label: "Poster, A4" }, { id: "counter", label: "Counter signs, 2 per page" }, { id: "stickers", label: "Stickers, 12 per page" }] as const;
@@ -27,7 +27,7 @@ export default async function PrintKit({ params, searchParams }: { params: Promi
   if (!qr) notFound();
   const chosen = (await searchParams).kind;
   const size = kinds.find((k) => k.id === chosen)?.id ?? "poster";
-  const svg = await QRCode.toString(`${await origin()}/c/${qr.code}`, { type: "svg", margin: 0, errorCorrectionLevel: "Q", color: { dark: "#0f0f11" } });
+  const svg = await QRCode.toString(`${await scanOrigin()}/c/${qr.code}`, { type: "svg", margin: 0, errorCorrectionLevel: "Q", color: { dark: "#0f0f11" } });
   const logo = logoUrl(m.business.logo_path);
   const copies = { poster: 1, counter: 2, stickers: 12 }[size];
   return (

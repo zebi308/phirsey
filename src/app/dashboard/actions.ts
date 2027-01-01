@@ -11,7 +11,7 @@ import { dbFail, done, fail, fieldErrors, type Result } from "@/lib/result";
 import { getMember, type Member } from "@/lib/server/auth";
 import { serverDb, userDb } from "@/lib/server/db";
 import { passChanged } from "@/lib/server/notify";
-import { origin, sha256 } from "@/lib/server/request";
+import { origin, scanOrigin, sha256 } from "@/lib/server/request";
 import { parsePhone } from "@/lib/validation";
 
 const noAccess = "You don’t have permission to do that. Ask the owner.";
@@ -168,8 +168,8 @@ async function linkFor(deviceId: string) {
   const token = randomBytes(24).toString("hex");
   const { error } = await serverDb().from("till_secrets").upsert({ device_id: deviceId, token_hash: sha256(token) });
   if (error) throw error;
-  const url = `${await origin()}/till/connect/${token}`;
-  return { url, qr: await QRCode.toString(url, { type: "svg", margin: 0 }) };
+  const path = `/till/connect/${token}`;
+  return { url: `${await origin()}${path}`, qr: await QRCode.toString(`${await scanOrigin()}${path}`, { type: "svg", margin: 0 }) };
 }
 export type DeviceLink = Awaited<ReturnType<typeof linkFor>>;
 export async function addDevice(data: FormData): Promise<Result<DeviceLink>> {
