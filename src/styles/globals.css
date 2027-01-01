@@ -166,3 +166,10 @@
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Print kit: one sheet of A4, nothing else on the page */
+@page { size: A4; margin: 0; }
+@media print {
+  body:has(.print-sheet) main { max-width: none; padding: 0; }
+  .print-sheet { width: 210mm; max-width: none; height: 296.5mm; aspect-ratio: auto; box-shadow: none; }
+}

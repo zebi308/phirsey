@@ -6,18 +6,20 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { annualPerMonth, formatPkr, trialCta, type Billing, type Plan } from "@/data/pricing";
 import { branchOptions, businessTypeOptions, dialCodes } from "@/data/registration";
-import { emptyRegistration, submitRegistration, toPayload, validateRegistration, type RegistrationErrors, type RegistrationResult, type RegistrationValues } from "@/lib/registration";
+import { emptyRegistration, toPayload, validateRegistration, type RegistrationErrors, type RegistrationPayload, type RegistrationValues } from "@/lib/registration";
+import { registerBusiness } from "@/app/(forms)/register/actions";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Field, FieldError, Select, controlClass, describedBy } from "@/components/ui/fields";
 
-const order: (keyof RegistrationValues)[] = ["contactName", "email", "businessName", "phone", "consent"];
+const order: (keyof RegistrationValues)[] = ["contactName", "email", "businessName", "phone", "password", "consent"];
 
 export function RegisterForm({ plan, billing, idea }: { plan?: Plan; billing: Billing; idea?: string }) {
   const [values, setValues] = useState<RegistrationValues>({ ...emptyRegistration, note: idea ? `Programme idea: ${idea}` : "" });
   const [errors, setErrors] = useState<RegistrationErrors>({});
   const [noteOpen, setNoteOpen] = useState(Boolean(idea));
-  const [state, setState] = useState<"idle" | "submitting" | "failed">("idle");
-  const [result, setResult] = useState<RegistrationResult | null>(null);
+  const [state, setState] = useState<"idle" | "submitting">("idle");
+  const [problem, setProblem] = useState("");
+  const [result, setResult] = useState<RegistrationPayload | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => { if (result) { heading.current?.focus(); window.scrollTo({ top: 0 }); } }, [result]);
@@ -32,7 +34,7 @@ export function RegisterForm({ plan, billing, idea }: { plan?: Plan; billing: Bi
   const check = (key: keyof RegistrationValues) => {
     if (values[key]) setErrors({ ...errors, [key]: validateRegistration(values)[key] });
   };
-  const text = (key: "contactName" | "email" | "businessName" | "phone") => ({
+  const text = (key: "contactName" | "email" | "businessName" | "phone" | "password") => ({
     id: key, name: key, value: values[key], "aria-required": true, "aria-invalid": Boolean(errors[key]),
     onBlur: () => check(key),
   });
@@ -45,29 +47,33 @@ export function RegisterForm({ plan, billing, idea }: { plan?: Plan; billing: Bi
     const first = order.find((key) => found[key]);
     if (first) { document.getElementById(first)?.focus(); return; }
     setState("submitting");
+    setProblem("");
+    const payload = toPayload(values, plan?.id ?? null, billing);
     try {
-      setResult(await submitRegistration(toPayload(values, plan?.id ?? null, billing)));
-      setState("idle");
+      const sent = await registerBusiness({ ...payload, password: values.password });
+      if (sent.ok) setResult(payload);
+      else if (sent.fields) { setErrors(sent.fields); document.getElementById(Object.keys(sent.fields)[0]!)?.focus(); }
+      else setProblem(sent.error);
     } catch {
-      setState("failed");
+      setProblem("We couldn’t send your request. Your details are still here, so check your connection and try again.");
     }
+    setState("idle");
   }
 
   if (result) {
-    const p = result.payload;
+    const p = result;
     const rows: [string, string | null | undefined][] = [
       ["Name", p.contactName], ["Work email", p.email], ["Business", p.businessName],
       ["Branches", branchOptions.find((o) => o.value === p.branches)?.label], ["Phone / WhatsApp", p.phone],
       ["Business type", businessTypeOptions.find((o) => o.value === p.businessType)?.label],
       ["Plan", plan && `${plan.name}, billed ${billing === "annual" ? "annually" : "monthly"}`], ["Note", p.note],
     ];
-    const demo = result.status === "demo";
     return (
       <div>
         <span className="leaf-dot grid size-14 place-items-center bg-burgundy text-white"><CircleCheck aria-hidden className="size-7" /></span>
-        <h1 ref={heading} tabIndex={-1} className="mt-6 font-display text-4xl font-extrabold leading-tight tracking-tight focus:outline-none sm:text-5xl">{demo ? "Your form is complete" : "Request received"}</h1>
+        <h1 ref={heading} tabIndex={-1} className="mt-6 font-display text-4xl font-extrabold leading-tight tracking-tight focus:outline-none sm:text-5xl">Request received</h1>
         <p className="lead mt-4 text-slate">
-          {demo ? <><strong className="text-ink">This is a demonstration, so nothing has been sent or saved.</strong> No account or trial has been created. When registration opens, these are the details we would receive.</> : "Thank you. Your registration will be reviewed before any trial begins."}
+          Your account is ready. We review every business before its 14-day trial begins, and you can set up your card while you wait.
         </p>
         <dl className="mt-8 divide-y divide-silver-200 border-y border-silver-200">
           {rows.filter(([, v]) => v).map(([label, value]) => (
@@ -75,8 +81,8 @@ export function RegisterForm({ plan, billing, idea }: { plan?: Plan; billing: Bi
           ))}
         </dl>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button variant="outline" onClick={() => setResult(null)}>Edit details</Button>
-          <ButtonLink href="/" variant="dark">Back to homepage</ButtonLink>
+          <ButtonLink href="/dashboard" arrow>Open your dashboard</ButtonLink>
+          <ButtonLink href="/" variant="outline">Back to homepage</ButtonLink>
         </div>
       </div>
     );
@@ -125,6 +131,9 @@ export function RegisterForm({ plan, billing, idea }: { plan?: Plan; billing: Bi
             {businessTypeOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
           </Select>
         </Field>
+        <Field id="password" label="Choose a password" required error={errors.password} hint="At least 8 characters. You’ll log in with your email and this password." className="sm:col-span-2">
+          <input {...text("password")} type="password" autoComplete="new-password" aria-describedby={describedBy("password", errors.password, true)} className={controlClass(!!errors.password)} onChange={(e) => set("password", e.target.value)} />
+        </Field>
         <div className="border-t border-silver-200 pt-2 sm:col-span-2">
           <button type="button" aria-expanded={noteOpen} aria-controls="note-panel" onClick={() => setNoteOpen(!noteOpen)} className="flex min-h-12 w-full items-center justify-between text-left font-bold">
             <span>Add a note <span className="font-normal text-slate">(optional)</span></span><ChevronDown aria-hidden className={clsx("size-5 transition-transform", noteOpen && "rotate-180")} />
@@ -142,12 +151,12 @@ export function RegisterForm({ plan, billing, idea }: { plan?: Plan; billing: Bi
           </label>
           <FieldError id="consent" error={errors.consent} />
         </div>
-        {state === "failed" && (
-          <p role="alert" className="leaf-sm flex gap-3 bg-burgundy-50 p-4 font-medium text-burgundy-dark sm:col-span-2"><TriangleAlert aria-hidden className="size-5 shrink-0" />We couldn’t send your request. Your details are still here, so check your connection and try again.</p>
+        {problem && (
+          <p role="alert" className="leaf-sm flex gap-3 bg-burgundy-50 p-4 font-medium text-burgundy-dark sm:col-span-2"><TriangleAlert aria-hidden className="size-5 shrink-0" />{problem}</p>
         )}
         <div className="sm:col-span-2">
-          <Button type="submit" size="lg" disabled={busy} arrow={!busy} className="w-full">{busy ? <><LoaderCircle aria-hidden className="size-5 animate-spin" />Checking your details</> : trialCta}</Button>
-          <p className="mt-4 text-sm text-slate">Preview form: submitting does not create an account, start a trial or send your details anywhere.</p>
+          <Button type="submit" size="lg" disabled={busy} arrow={!busy} className="w-full">{busy ? <><LoaderCircle aria-hidden className="size-5 animate-spin" />Creating your account</> : trialCta}</Button>
+          <p className="mt-4 text-sm text-slate">Your 14-day trial starts when we approve your business, not before.</p>
         </div>
       </form>
     </div>
