@@ -12,7 +12,7 @@ import { PassHeader, WalletPass } from "./wallet-pass";
 const start: Record<ArtKind, number> = { coffee: 5, pizza: 5, bakery: 2 };
 const codes: Record<ArtKind, string> = { coffee: "48 21 07", pizza: "35 90 14", bakery: "90 36 52" };
 
-/** Loyalty cards in a phone wallet: open one to check progress or redeem its reward. */
+/** Loyalty cards on a phone: open one to check progress or redeem its reward. */
 export function WalletDemo() {
   const [stamps, setStamps] = useState(start);
   const [openId, setOpenId] = useState<ArtKind | null>(null);
@@ -24,7 +24,7 @@ export function WalletDemo() {
   const show = (id: ArtKind | null) => { setRedeemed(false); setOpenId(id); };
 
   return (
-    <PhoneFrame label="Interactive preview of loyalty cards in a phone wallet">
+    <PhoneFrame label="Interactive preview of loyalty cards on a phone">
       <div className="flex min-h-0 flex-1 flex-col px-4 pt-2">
         <AnimatePresence mode="wait" initial={false}>
           {open ? (
@@ -32,13 +32,13 @@ export function WalletDemo() {
               <button type="button" onClick={() => show(null)} className="inline-flex min-h-10 items-center gap-1.5 self-start text-sm font-bold"><ArrowLeft aria-hidden className="size-4" />All cards</button>
               <WalletPass programme={open} filled={filled} code={codes[open.id]} className="mt-1" />
               <p aria-live="polite" className="mt-3 text-sm leading-relaxed text-slate">
-                {redeemed ? "Reward redeemed. Your card is ready to fill again." : ready ? `Show this card at ${open.business}. Staff check the code and confirm.` : `Scan the QR code at ${open.business} on your next visit to add a stamp.`}
+                {redeemed ? "Reward redeemed. Your card is ready to fill again." : ready ? `Show this card at ${open.business}. Staff scan it and confirm.` : `Show this card at ${open.business} on your next visit to get a stamp.`}
               </p>
               {ready && <button type="button" onClick={() => { setStamps({ ...stamps, [open.id]: 0 }); setRedeemed(true); }} className="leaf-sm mt-auto min-h-12 bg-ink font-bold text-white transition-colors hover:bg-burgundy">Preview staff confirming</button>}
             </motion.div>
           ) : (
             <motion.div key="stack" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
-              <p className="px-1 font-display text-2xl font-extrabold tracking-tight">Wallet</p>
+              <p className="px-1 font-display text-2xl font-extrabold tracking-tight">My cards</p>
               <p className="px-1 text-sm text-slate">Tap a card to open it</p>
               <ul className="mt-4">
                 {programmes.map((p, i) => (

@@ -3,7 +3,7 @@
 import clsx from "clsx";
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef, useState, type ReactNode } from "react";
-import { AddToWalletScreen, CollectScreen, RegisterScreen, ScanScreen, WalletScreen } from "@/components/product/journey-screens";
+import { CardReadyScreen, CollectScreen, RegisterScreen, ScanScreen, CardsScreen } from "@/components/product/journey-screens";
 import { PhoneFrame } from "@/components/product/phone-frame";
 import { useFitScale } from "@/components/scroll/use-fit-scale";
 import { ButtonLink } from "@/components/ui/button";
@@ -13,10 +13,10 @@ import { QuickStart } from "./quick-start";
 /** `t` runs from 0 to 1 while a step is on screen. */
 const steps: { title: string; text: string; screen: (t: number) => ReactNode }[] = [
   { title: "Scan the QR code.", text: "Point your phone camera at the code on the counter. There’s no app to download.", screen: (t) => <ScanScreen found={t > 0.45} /> },
-  { title: "Register once.", text: "Your full name, date of birth and phone number. You only do this on your first visit.", screen: (t) => <RegisterScreen typed={Math.min(1, Math.max(0, (t - 0.15) / 0.6))} /> },
-  { title: "Add it to your wallet.", text: "Your loyalty card goes into Apple Wallet or Google Wallet, right on your phone.", screen: (t) => <AddToWalletScreen added={t > 0.55} /> },
-  { title: "Scan, stamp, repeat.", text: "Next time, scan the same code, verify it’s you and collect your stamp.", screen: (t) => <CollectScreen filled={Math.min(4, 1 + Math.floor(t * 4.6))} /> },
-  { title: "Enjoy the reward.", text: "Your card shows your stamps and any reward that’s ready. Show it at the counter.", screen: () => <WalletScreen /> },
+  { title: "Register once.", text: "Your name, mobile number and a PIN. You only do this on your first visit.", screen: (t) => <RegisterScreen typed={Math.min(1, Math.max(0, (t - 0.15) / 0.6))} /> },
+  { title: "Your card is ready.", text: "Add it to your home screen and it’s always one tap away.", screen: (t) => <CardReadyScreen added={t > 0.55} /> },
+  { title: "Show, stamp, repeat.", text: "Next time, just show your card. Staff scan it and your stamp is added.", screen: (t) => <CollectScreen filled={Math.min(4, 1 + Math.floor(t * 4.6))} /> },
+  { title: "Enjoy the reward.", text: "Your card shows your stamps and any reward that’s ready. Show it at the counter.", screen: () => <CardsScreen /> },
 ];
 const n = steps.length;
 

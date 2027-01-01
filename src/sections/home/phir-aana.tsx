@@ -12,7 +12,7 @@ function Message({ filled }: { filled: number }) {
     <div className="shell grid items-center gap-5 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
       <div>
         <h2 className="h-page max-w-[13ch]">Give them a reason to come back</h2>
-        <p className="lead mt-5 max-w-[44ch] text-white/90">A stamp today, a free coffee a few visits from now. Your customers can see how close they are every time they open their wallet.</p>
+        <p className="lead mt-5 max-w-[44ch] text-white/90">A stamp today, a free coffee a few visits from now. Your customers can see how close they are every time they open their card.</p>
         <ButtonLink href={cta.register.href} variant="light" size="lg" arrow className="mt-6 lg:mt-8">{cta.register.label}</ButtonLink>
       </div>
       <LoyaltyCard programme={{ ...coffeeHouse, tone: "ink" }} filled={filled} className="mx-auto h-52 w-full lg:h-56 max-w-sm shadow-phone" />

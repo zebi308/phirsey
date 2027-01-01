@@ -7,11 +7,11 @@ import { useState } from "react";
 import { DemoNote } from "@/components/ui/demo-note";
 
 const checks = [
-  { title: "Verified customer", text: "The customer has scanned the QR code and verified their identity." },
-  { title: "At the business", text: "The visit is confirmed through the business’s authorised network, not an IP address alone." },
+  { title: "A real card", text: "The code on the customer’s card belongs to a live PhirSay card." },
+  { title: "At your till", text: "Only a device you’ve connected, or your own login, can scan cards." },
   { title: "First stamp today", text: "No stamp has been earned at this business on this calendar day." },
-  { title: "Staff confirmation", text: "An authorised team member approves the eligible purchase." },
-  { title: "Secure authorisation", text: "The server makes the final decision and records it once." },
+  { title: "Signed-in staff", text: "A team member with their own PIN adds the stamp after a purchase." },
+  { title: "Recorded once", text: "The server makes the final decision and saves who did it and when." },
 ];
 
 type Outcome = "pass" | "fail" | "skip";
@@ -19,8 +19,8 @@ const scenarios: { id: string; label: string; outcome: Outcome[]; result: string
   { id: "genuine", label: "A customer buys a coffee", outcome: ["pass", "pass", "pass", "pass", "pass"], result: "Stamp added", detail: "Every check passed, so the stamp appears on the customer’s card." },
   { id: "second-cafe", label: "Same day, a different café", outcome: ["pass", "pass", "pass", "pass", "pass"], result: "Stamp added", detail: "The daily limit applies to each business separately." },
   { id: "same-day", label: "Second visit, same café, same day", outcome: ["pass", "pass", "fail", "skip", "skip"], result: "No stamp today", detail: "One stamp per business per calendar day. The next one can be earned from tomorrow." },
-  { id: "screenshot", label: "A friend shares a QR screenshot", outcome: ["pass", "fail", "skip", "skip", "skip"], result: "No stamp", detail: "A QR code opened from home doesn’t prove a visit, so the request stops here." },
-  { id: "no-purchase", label: "In the café, but nothing bought", outcome: ["pass", "pass", "pass", "fail", "skip"], result: "Not approved", detail: "Staff only confirm eligible purchases." },
+  { id: "screenshot", label: "Someone scans from home", outcome: ["pass", "fail", "skip", "skip", "skip"], result: "No stamp", detail: "A card scanned on a phone that isn’t your till just opens the card. Nothing is added." },
+  { id: "no-purchase", label: "In the café, but nothing bought", outcome: ["pass", "pass", "pass", "fail", "skip"], result: "No stamp", detail: "Customers can’t add stamps themselves. Staff scan a card after a purchase." },
 ];
 
 export function EligibilityCheck() {
@@ -64,7 +64,7 @@ export function EligibilityCheck() {
           <p className="font-display text-2xl font-extrabold tracking-tight">{scenario.result}</p>
           <p className="mt-1 leading-relaxed text-white/85">{scenario.detail}</p>
         </motion.div>
-        <DemoNote className="mt-4">A simulation of how PhirSay is designed to check stamps. No system can prevent every misuse, so unusual activity is also reviewed.</DemoNote>
+        <DemoNote className="mt-4">An illustration of the checks PhirSay makes. No system can prevent every misuse, so every stamp is also listed in the owner’s activity history.</DemoNote>
       </div>
     </div>
   );

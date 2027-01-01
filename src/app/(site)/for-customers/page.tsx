@@ -1,7 +1,7 @@
 import { Bell, CreditCard, Gift, QrCode, Target } from "lucide-react";
 import { ProgressArt } from "@/components/illustrations/progress-art";
 import { QrStand } from "@/components/illustrations/qr-stand";
-import { WalletScreen } from "@/components/product/journey-screens";
+import { CardsScreen } from "@/components/product/journey-screens";
 import { LoyaltyCard } from "@/components/product/loyalty-card";
 import { PhoneFrame } from "@/components/product/phone-frame";
 import { WalletDemo } from "@/components/product/wallet-demo";
@@ -16,17 +16,17 @@ import { CupStory } from "@/sections/customers/cup-story";
 import { DualCta } from "@/sections/shared/dual-cta";
 import { PageHero } from "@/sections/shared/page-hero";
 
-export const metadata = pageMetadata("For Customers", "Scan, register once and add your loyalty card to Apple Wallet or Google Wallet. Collect stamps and rewards at your favourite local places, with no app to download.", "/for-customers");
+export const metadata = pageMetadata("For Customers", "Scan, register once and keep your loyalty cards on your phone. Collect stamps and rewards at your favourite local places, with no app to download.", "/for-customers");
 
 export default function ForCustomersPage() {
   return (
     <>
-      <PageHero title="A loyalty card that lives in your phone" lead="Register on your first visit and your loyalty card goes straight into Apple Wallet or Google Wallet. There’s no app to download."
-        actions={<><ButtonLink href={cta.join.href} variant="light" size="lg" arrow>{cta.join.label}</ButtonLink><ButtonLink href="#wallet" variant="outline-dark" size="lg">Open the wallet preview</ButtonLink></>}
+      <PageHero title="A loyalty card that lives in your phone" lead="Register on your first visit and your loyalty card opens straight away. There’s no app to download."
+        actions={<><ButtonLink href={cta.join.href} variant="light" size="lg" arrow>{cta.join.label}</ButtonLink><ButtonLink href="#wallet" variant="outline-dark" size="lg">Try the preview</ButtonLink></>}
         aside={
           <div className="relative -mb-44 flex justify-center lg:-mb-60">
             <div aria-hidden className="leaf-xl absolute inset-x-0 bottom-0 top-16 bg-burgundy" />
-            <PhoneFrame label="Loyalty cards in a phone wallet" className="relative"><WalletScreen filled={4} /></PhoneFrame>
+            <PhoneFrame label="Loyalty cards on a phone" className="relative"><CardsScreen filled={4} /></PhoneFrame>
           </div>
         } />
 
@@ -36,7 +36,7 @@ export default function ForCustomersPage() {
         <div className="shell">
           <div className="reveal max-w-3xl">
             <h2 className="h-section">Your card shows where you stand</h2>
-            <p className="lead mt-5 text-slate">Open it in your phone’s wallet to see your stamps, your progress and any reward that’s ready.</p>
+            <p className="lead mt-5 text-slate">Open it to see your stamps, your progress and any reward that’s ready.</p>
           </div>
           <div className="mt-12 grid gap-5 lg:grid-cols-6">
             <div className="leaf-lg bg-white p-7 shadow-card lg:col-span-4">
@@ -51,17 +51,17 @@ export default function ForCustomersPage() {
               <p className="text-lg font-bold">One more visit to Coffee House for a free coffee.</p>
             </div>
             <div className="leaf-lg flex items-center justify-between gap-6 overflow-clip bg-silver-200 p-7 lg:col-span-3">
-              <div><IconTile icon={QrCode} /><h3 className="h-card mt-4">One code, every visit</h3><p className="mt-2 text-[1.0625rem] leading-relaxed text-slate">Scan the same QR code, verify your identity and your stamp is added to the card.</p></div>
+              <div><IconTile icon={QrCode} /><h3 className="h-card mt-4">Scan once, then just show your card</h3><p className="mt-2 text-[1.0625rem] leading-relaxed text-slate">The shop’s QR code gets you started. After that, staff scan your card to add a stamp.</p></div>
               <QrStand className="-mb-16 hidden shrink-0 self-start min-[480px]:flex" />
             </div>
             <div className="grid gap-5 lg:col-span-3">
               <div className="leaf-lg bg-ink p-7 text-white">
-                <div className="flex items-center gap-4"><IconTile icon={Bell} dark /><h3 className="h-card">Updates on your lock screen</h3></div>
+                <div className="flex items-center gap-4"><IconTile icon={Bell} dark /><h3 className="h-card">Alerts, if you want them</h3></div>
                 <p className="leaf-sm mt-5 bg-white/10 p-4"><strong className="block">Your free coffee is ready</strong><span className="text-silver">Show your card at Coffee House on your next visit.</span></p>
               </div>
               <div className="leaf-lg bg-white p-7 shadow-card">
                 <div className="flex items-center gap-4"><IconTile icon={Gift} /><h3 className="h-card">Rewards ready to use</h3></div>
-                <p className="mt-4 text-[1.0625rem] text-slate">A full card shows your reward and a code for staff to check.</p>
+                <p className="mt-4 text-[1.0625rem] text-slate">A full card shows your reward. Staff scan it and it’s yours.</p>
               </div>
             </div>
           </div>
@@ -73,9 +73,9 @@ export default function ForCustomersPage() {
         <div className="shell grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <h2 className="h-section max-w-[14ch]">Already on your phone</h2>
-            <p className="lead mt-5 max-w-[48ch] text-silver">Your loyalty cards sit next to your other passes. Tap one in the preview, then try redeeming the free coffee.</p>
+            <p className="lead mt-5 max-w-[48ch] text-silver">Keep a card for every place you visit. Tap one in the preview, then try redeeming the free coffee.</p>
             <dl className="mt-10 grid gap-6">
-              {[["On iPhone", "Your card is added to Apple Wallet."], ["On Android", "Your card is added to Google Wallet."], ["At the counter", "When a reward is ready, open the card and let staff verify it."]].map(([t, d]) => (
+              {[["One tap away", "Add your card to your home screen on iPhone or Android."], ["On a new phone", "Your number and PIN open all your cards again."], ["At the counter", "Open your card and let staff scan it. That’s all."]].map(([t, d]) => (
                 <div key={t} className="border-t border-white/15 pt-5 sm:grid sm:grid-cols-[11rem_1fr]"><dt className="font-display text-xl font-bold">{t}</dt><dd className="mt-1 text-silver sm:mt-0">{d}</dd></div>
               ))}
             </dl>

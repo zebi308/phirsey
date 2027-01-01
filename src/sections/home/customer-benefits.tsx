@@ -4,10 +4,10 @@ import { ButtonLink } from "@/components/ui/button";
 import { IconTile } from "@/components/ui/icon-tile";
 
 const benefits = [
-  { icon: WalletCards, title: "In Apple or Google Wallet", text: "Your card is added to the wallet that’s already on your phone." },
+  { icon: WalletCards, title: "Always with you", text: "Your card stays on your phone. Add it to your home screen to open it in one tap." },
   { icon: TrendingUp, title: "Progress you can see", text: "Open your card to see your stamps and how many visits are left." },
   { icon: Gift, title: "Rewards at the counter", text: "When a reward is ready, it shows on your card. Show it to staff to redeem." },
-  { icon: QrCode, title: "One scan per visit", text: "Scan the same QR code, verify it’s you and collect your stamp." },
+  { icon: QrCode, title: "Just show your card", text: "Staff scan it at the counter and your stamp appears." },
 ];
 
 export function CustomerBenefits() {
@@ -19,7 +19,7 @@ export function CustomerBenefits() {
           <div className="relative"><WalletDemo /></div>
         </div>
         <div>
-          <h2 className="h-section reveal max-w-[13ch]">Your cards live in your phone’s wallet</h2>
+          <h2 className="h-section reveal max-w-[13ch]">All your cards, on your phone</h2>
           <p className="lead mt-5 max-w-[46ch] text-slate">Tap a card in the preview to check its progress. The Coffee House reward is ready to redeem.</p>
           <ul className="mt-10 grid gap-8 sm:grid-cols-2">
             {benefits.map((b) => (

@@ -4,7 +4,7 @@ export const faqs: Faq[] = [
   {
     question: "Do I need to download an app?",
     answer:
-      "No. You scan the QR code with your phone camera and register on a simple web page. Your loyalty card then goes into Apple Wallet or Google Wallet, depending on your phone.",
+      "No. You scan the QR code with your phone camera and sign up on a simple web page. Your card opens right there, and you can add it to your home screen so it’s one tap away.",
   },
   {
     question: "Is PhirSay free for customers?",
@@ -14,17 +14,17 @@ export const faqs: Faq[] = [
   {
     question: "What do I need to register?",
     answer:
-      "Your full name, date of birth and phone number. You enter them once, the first time you scan. After that, you scan the same QR code, verify your identity and collect your stamp.",
+      "Your name, your mobile number and a 4-digit PIN you choose. You can add your birthday if you’d like birthday treats. You do this once. After that, just show your card and the staff scan it.",
   },
   {
     question: "Do I need a separate account for every business?",
     answer:
-      "No. You register once. Each business runs its own programme with its own stamps and rewards, so you get a separate loyalty card for each one, and they all sit in your phone’s wallet.",
+      "No. You register once. Each business runs its own programme with its own stamps and rewards, so you get a separate loyalty card for each one. Your number and PIN open all of them.",
   },
   {
     question: "How do I check my stamps and rewards?",
     answer:
-      "Open your card in Apple Wallet or Google Wallet. It shows the stamps you’ve collected, any reward that’s ready and how many visits are left until the next one.",
+      "Open your card on your phone. It shows the stamps you’ve collected, any reward that’s ready and how many visits are left until the next one.",
   },
   {
     question: "Can I collect stamps from different businesses on the same day?",
@@ -34,17 +34,17 @@ export const faqs: Faq[] = [
   {
     question: "Can I collect multiple stamps from the same business on the same day?",
     answer:
-      "No. A verified customer can earn a maximum of one eligible stamp per participating business per calendar day. You can earn your next stamp there from the following day.",
+      "No. You can earn a maximum of one stamp per business per calendar day. You can earn your next stamp there from the following day.",
   },
   {
     question: "How do I redeem my reward?",
     answer:
-      "When your card is full, open it in Apple Wallet or Google Wallet and show it at the business that issued it. A staff member verifies the reward, and it’s yours to enjoy.",
+      "When your card is full, show it at the business that issued it. A staff member scans it, confirms the reward, and it’s yours to enjoy.",
   },
   {
     question: "Can any business join PhirSay?",
     answer:
-      "PhirSay is made for local businesses that see customers again and again: cafés, restaurants, bakeries, dessert shops, juice bars, salons, retail stores and more. Every registration is reviewed before a business appears on the platform.",
+      "PhirSay is made for local businesses that see customers again and again: cafés, restaurants, bakeries, dessert shops, juice bars, salons, retail stores and more. We review every registration before a business goes live.",
   },
   {
     question: "Can businesses create their own rewards?",
@@ -65,7 +65,7 @@ export const pricingFaqs: Faq[] = [
   {
     question: "How does the 14-day free trial work?",
     answer:
-      "Request a trial through the registration form and tell us about your business. No credit card is required. During this preview phase the form is a demonstration, so submitting it does not start a trial yet.",
+      "Register your business and choose a password. We review it, and your 14 days start when we approve it, not before. No credit card is required.",
   },
   {
     question: "What does annual billing save me?",
@@ -79,6 +79,6 @@ export const pricingFaqs: Faq[] = [
   },
   {
     question: "Can I cancel?",
-    answer: "Monthly plans can be cancelled any time.",
+    answer: "Yes. Nothing renews by itself. You pay for each month or year when you’re ready, so to stop, just don’t pay the next invoice.",
   },
 ];

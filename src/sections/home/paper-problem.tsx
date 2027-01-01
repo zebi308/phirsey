@@ -3,7 +3,7 @@ import { PaperCards } from "@/components/illustrations/paper-cards";
 import { LoyaltyCard } from "@/components/product/loyalty-card";
 
 const paper = ["Left at home when you need them", "Lost with nine stamps out of ten", "A different card for every place"];
-const digital = ["On the phone you already carry", "Added to Apple Wallet or Google Wallet", "Stamps and rewards you can check any time"];
+const digital = ["On the phone you already carry", "One tap away on your home screen", "Stamps and rewards you can check any time"];
 
 export function PaperProblem() {
   return (
@@ -12,7 +12,7 @@ export function PaperProblem() {
         <div className="reveal max-w-4xl">
           <h2 className="h-section">Loyalty deserves better than a drawer full of paper</h2>
           <p className="lead mt-6 max-w-[60ch] text-slate">
-            PhirSay turns the paper cards of independent cafés, restaurants, bakeries and shops into digital ones that live in your phone’s wallet. Each business runs its own stamps and rewards. You just keep going back to the places you like.
+            PhirSay turns the paper cards of independent cafés, restaurants, bakeries and shops into digital ones that live on your phone. Each business runs its own stamps and rewards. You just keep going back to the places you like.
           </p>
         </div>
         <div className="mt-14 grid gap-5 lg:grid-cols-2">

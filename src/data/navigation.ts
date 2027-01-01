@@ -18,7 +18,7 @@ export const footerNav = [
     title: "Customers",
     links: [
       { label: "For Customers", href: "/for-customers" },
-      { label: "Your card in your wallet", href: "/for-customers#wallet" },
+      { label: "Your cards on your phone", href: "/for-customers#wallet" },
       { label: "Discover businesses", href: "/for-customers#discover" },
       { label: "Get Your Card", href: "/join" },
     ],

@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { Check, LockKeyhole, Wallet } from "lucide-react";
+import { Check, LockKeyhole, Plus } from "lucide-react";
 import { bakery, coffeeHouse, pizzaRestaurant } from "@/data/businesses";
 import { QrStand } from "@/components/illustrations/qr-stand";
 import { ProgressArt } from "@/components/illustrations/progress-art";
@@ -27,7 +27,7 @@ export function ScanScreen({ found = true }: { found?: boolean }) {
   );
 }
 
-const formFields = [["Full name", "Ayesha Khan"], ["Date of birth", "14 March 1998"], ["Phone number", "+92 3•• •••••67"]] as const;
+const formFields = [["Full name", "Ayesha Khan"], ["Mobile number", "03•• •••••67"], ["4-digit PIN", "••••"]] as const;
 const formLength = formFields.reduce((n, [, v]) => n + v.length, 0);
 
 /** `typed` runs from 0 to 1 and fills the form in, field by field. */
@@ -55,15 +55,15 @@ export function RegisterScreen({ typed = 1 }: { typed?: number }) {
   );
 }
 
-export function AddToWalletScreen({ added = false }: { added?: boolean }) {
+export function CardReadyScreen({ added = false }: { added?: boolean }) {
   return (
     <>
       <BrowserBar />
       <div className="flex flex-1 flex-col px-5 pb-7 pt-5">
         <p className="font-display text-[1.5rem] font-extrabold leading-[1.1] tracking-tight">Your card is ready, Ayesha</p>
         <WalletPass programme={coffeeHouse} filled={0} className="mt-4" />
-        <div className={clsx("mt-auto flex items-center justify-center gap-2 rounded-[12px] py-3.5 font-bold text-white transition-colors duration-300", added ? "bg-burgundy" : "bg-ink")}>{added ? <Check aria-hidden className="size-4.5" strokeWidth={3} /> : <Wallet aria-hidden className="size-4.5" />}{added ? "Added to your wallet" : "Add to Apple Wallet"}</div>
-        <p className="mt-2.5 text-center text-xs text-slate">On Android, it’s Google Wallet.</p>
+        <div className={clsx("mt-auto flex items-center justify-center gap-2 rounded-[12px] py-3.5 font-bold text-white transition-colors duration-300", added ? "bg-burgundy" : "bg-ink")}>{added ? <Check aria-hidden className="size-4.5" strokeWidth={3} /> : <Plus aria-hidden className="size-4.5" />}{added ? "On your home screen" : "Add to home screen"}</div>
+        <p className="mt-2.5 text-center text-xs text-slate">Works on iPhone and Android.</p>
       </div>
     </>
   );
@@ -74,13 +74,13 @@ export function CollectScreen({ filled = 4 }: { filled?: number }) {
     <>
       <BrowserBar />
       <div className="px-5 pt-5">
-        <p className="font-display text-[1.5rem] font-extrabold leading-[1.1] tracking-tight">Welcome back, Ayesha</p>
+        <p className="font-display text-[1.5rem] font-extrabold leading-[1.1] tracking-tight">Coffee card</p>
         <div className="leaf-md mt-4 bg-burgundy p-4 text-white">
           <ProgressArt kind="coffee" filled={filled} total={5} className="mx-auto mb-3 size-32" />
           <StampRow total={5} filled={filled} tone="burgundy" category="coffee" className="justify-center" />
         </div>
         <ul className="mt-4 space-y-2.5 text-sm">
-          {["QR code scanned", "Identity verified", "First stamp here today"].map((t) => (
+          {["Card scanned by staff", "First stamp here today", "Saved to your card"].map((t) => (
             <li key={t} className="flex items-center gap-2.5"><span className="grid size-5 place-items-center rounded-full bg-ink text-white"><Check aria-hidden className="size-3" strokeWidth={3} /></span>{t}</li>
           ))}
         </ul>
@@ -90,10 +90,10 @@ export function CollectScreen({ filled = 4 }: { filled?: number }) {
   );
 }
 
-export function WalletScreen({ filled = 5 }: { filled?: number }) {
+export function CardsScreen({ filled = 5 }: { filled?: number }) {
   return (
     <div className="flex flex-1 flex-col px-4 pt-2">
-      <p className="px-1 font-display text-2xl font-extrabold tracking-tight">Wallet</p>
+      <p className="px-1 font-display text-2xl font-extrabold tracking-tight">My cards</p>
       <div className="mt-3">
         <div className={`rounded-t-[16px] pb-3 ${cardTone.ink}`}><PassHeader programme={pizzaRestaurant} filled={5} /></div>
         <div className={`-mt-3 rounded-t-[16px] pb-3 ${cardTone.silver}`}><PassHeader programme={bakery} filled={2} /></div>

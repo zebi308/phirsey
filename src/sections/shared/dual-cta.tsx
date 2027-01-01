@@ -9,7 +9,7 @@ export function DualCta() {
       <div className="shell grid gap-5 lg:grid-cols-[1.12fr_1fr]">
         <div className="leaf-xl relative flex min-h-[27rem] flex-col overflow-clip bg-burgundy p-8 text-white sm:p-12">
           <h2 className="h-section max-w-[14ch]">Your favourite places are waiting.</h2>
-          <p className="lead mt-5 max-w-[32ch] text-white/90">Scan, register once, add your card to your wallet and start collecting rewards.</p>
+          <p className="lead mt-5 max-w-[32ch] text-white/90">Scan, register once and start collecting rewards.</p>
           <div className="mt-auto pt-10"><ButtonLink href={cta.join.href} variant="light" size="lg" arrow>{cta.join.label}</ButtonLink></div>
           <ProgressArt kind="coffee" filled={coffeeHouse.stamps} total={coffeeHouse.stamps} className="absolute -bottom-6 -right-5 hidden w-56 sm:block" />
         </div>
